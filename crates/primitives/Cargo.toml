@@ -103,7 +103,6 @@ serde-bincode-compat = [
     "reth-ethereum-primitives/serde-bincode-compat",
     "alloy-genesis/serde-bincode-compat",
 ]
-rwasm = []
 
 [[bench]]
 name = "recover_ecdsa_crit"

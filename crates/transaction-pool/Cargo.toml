@@ -61,7 +61,6 @@ paste = { workspace = true, optional = true }
 proptest = { workspace = true, optional = true }
 proptest-arbitrary-interop = { workspace = true, optional = true }
 
-
 [dev-dependencies]
 reth-provider = { workspace = true, features = ["test-utils"] }
 reth-tracing.workspace = true
