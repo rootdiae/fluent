@@ -7,8 +7,6 @@ use crate::{
 };
 use alloc::{boxed::Box, sync::Arc, vec::Vec};
 use alloy_chains::{Chain, NamedChain};
-#[cfg(not(feature = "generate-genesis"))]
-use alloy_consensus::constants::DEV_GENESIS_HASH;
 use alloy_consensus::{
     constants::{
         EMPTY_WITHDRAWALS, HOLESKY_GENESIS_HASH, HOODI_GENESIS_HASH, MAINNET_GENESIS_HASH,
@@ -207,20 +205,51 @@ pub static HOODI: LazyLock<Arc<ChainSpec>> = LazyLock::new(|| {
 /// test test test test test test test junk".
 #[cfg(not(feature = "generate-genesis"))]
 pub static DEV: LazyLock<Arc<ChainSpec>> = LazyLock::new(|| {
-    let genesis = serde_json::from_str(include_str!("../res/genesis/dev.json"))
-        .expect("Can't deserialize Dev testnet genesis json");
+    let json_file_compressed = include_bytes!("../res/genesis/genesis-v0.4.2-dev.json.gz");
+    use flate2::read::GzDecoder;
+    let mut decoder = GzDecoder::new(&json_file_compressed[..]);
+    let mut json_string = String::new();
+    decoder.read_to_string(&mut json_string).expect("failed to decompress a genesis gz file");
+    let mut genesis =
+        serde_json::from_str::<Genesis>(&json_string).expect("failed to parse a genesis JSON file");
+    macro_rules! initial_test_balance {
+        ($address:literal) => {
+            genesis.alloc.insert(
+                address!($address),
+                alloy_genesis::GenesisAccount::default()
+                    .with_balance(U256::from(1_000_000000000000000000u128)),
+            );
+        };
+    }
+    initial_test_balance!("f39Fd6e51aad88F6F4ce6aB8827279cffFb92266");
+    initial_test_balance!("70997970C51812dc3A010C7d01b50e0d17dc79C8");
+    initial_test_balance!("3C44CdDdB6a900fa2b585dd299e03d12FA4293BC");
+    initial_test_balance!("90F79bf6EB2c4f870365E785982E1f101E93b906");
+    initial_test_balance!("15d34AAf54267DB7D7c367839AAf71A00a2C6A65");
+    initial_test_balance!("9965507D1a55bcC2695C58ba16FB37d819B0A4dc");
+    initial_test_balance!("976EA74026E726554dB657fA54763abd0C3a0aa9");
+    initial_test_balance!("14dC79964da2C08b23698B3D3cc7Ca32193d9955");
+    initial_test_balance!("23618e81E3f5cdF7f54C3d65f7FBc0aBf5B21E8f");
+    initial_test_balance!("a0Ee7A142d267C1f36714E4a8F75612F20a79720");
+    initial_test_balance!("Bcd4042DE499D14e55001CcbB24a551F3b954096");
+    initial_test_balance!("71bE63f3384f5fb98995898A86B02Fb2426c5788");
+    initial_test_balance!("FABB0ac9d68B0B445fB7357272Ff202C5651694a");
+    initial_test_balance!("1CBd3b2770909D4e10f157cABC84C7264073C9Ec");
+    initial_test_balance!("dF3e18d64BC6A983f673Ab319CCaE4f1a57C7097");
+    initial_test_balance!("cd3B766CCDd6AE721141F452C550Ca635964ce71");
+    initial_test_balance!("2546BcD3c84621e976D8185a91A922aE77ECEc30");
+    initial_test_balance!("bDA5747bFD65F08deb54cb465eB87D40e51B197E");
+    initial_test_balance!("dD2FD4581271e230360230F9337D5c0430Bf44C0");
+    initial_test_balance!("8626f6940E2eb28930eFb4CeF49B2d1F2C9C1199");
     let hardforks = DEV_HARDFORKS.clone();
     ChainSpec {
         chain: Chain::dev(),
-        genesis_header: SealedHeader::new(
-            make_genesis_header(&genesis, &hardforks),
-            DEV_GENESIS_HASH,
-        ),
+        genesis_header: SealedHeader::new_unhashed(make_genesis_header(&genesis, &hardforks)),
         genesis,
         paris_block_and_final_difficulty: Some((0, U256::from(0))),
-        hardforks: DEV_HARDFORKS.clone(),
+        hardforks,
         base_fee_params: BaseFeeParamsKind::Constant(BaseFeeParams::ethereum()),
-        deposit_contract: None, // TODO: do we even have?
+        deposit_contract: None,
         ..Default::default()
     }
     .into()
