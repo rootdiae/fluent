@@ -262,7 +262,7 @@ dependencies = [
 [[package]]
 name = "alloy-evm"
 version = "0.15.0"
-source = "git+https://github.com/fluentlabs-xyz/alloy-rwasm.git?branch=devel#68e120d5c4a753e63f500cf1c76103cbe314f7b1"
+source = "git+https://github.com/fluentlabs-xyz/alloy-rwasm.git?branch=devel#1df11e4d3b42d333bc34ae46562e3ae970b1a85c"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -2341,7 +2341,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "117725a109d387c937a1533ce01b450cbde6b88abceea8473c4d7a85853cda3c"
 dependencies = [
  "lazy_static",
- "windows-sys 0.59.0",
+ "windows-sys 0.48.0",
 ]
 
 [[package]]
@@ -3487,7 +3487,7 @@ dependencies = [
 
 [[package]]
 name = "ef-tests"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -3642,7 +3642,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.61.0",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -4101,7 +4101,7 @@ dependencies = [
 
 [[package]]
 name = "exex-subscription"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-primitives",
  "clap",
@@ -4257,8 +4257,8 @@ dependencies = [
 
 [[package]]
 name = "fluentbase-codec"
-version = "0.4.4-dev"
-source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.4-dev#f4989123aecfcb38c3ce0e7b1a9eaf4dbd407767"
+version = "0.4.5-dev"
+source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.5-dev#68c82315d48447bf79ac8669c69b375a63102b66"
 dependencies = [
  "alloy-primitives",
  "byteorder",
@@ -4270,8 +4270,8 @@ dependencies = [
 
 [[package]]
 name = "fluentbase-codec-derive"
-version = "0.4.4-dev"
-source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.4-dev#f4989123aecfcb38c3ce0e7b1a9eaf4dbd407767"
+version = "0.4.5-dev"
+source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.5-dev#68c82315d48447bf79ac8669c69b375a63102b66"
 dependencies = [
  "convert_case 0.6.0",
  "crypto-hashes",
@@ -4283,8 +4283,8 @@ dependencies = [
 
 [[package]]
 name = "fluentbase-contracts"
-version = "0.4.4-dev"
-source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.4-dev#f4989123aecfcb38c3ce0e7b1a9eaf4dbd407767"
+version = "0.4.5-dev"
+source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.5-dev#68c82315d48447bf79ac8669c69b375a63102b66"
 dependencies = [
  "alloy-genesis",
  "cargo_metadata 0.19.2",
@@ -4300,8 +4300,8 @@ dependencies = [
 
 [[package]]
 name = "fluentbase-erc20"
-version = "0.4.4-dev"
-source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.4-dev#f4989123aecfcb38c3ce0e7b1a9eaf4dbd407767"
+version = "0.4.5-dev"
+source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.5-dev#68c82315d48447bf79ac8669c69b375a63102b66"
 dependencies = [
  "bincode 2.0.1",
  "fluentbase-sdk",
@@ -4309,8 +4309,8 @@ dependencies = [
 
 [[package]]
 name = "fluentbase-evm"
-version = "0.4.4-dev"
-source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.4-dev#f4989123aecfcb38c3ce0e7b1a9eaf4dbd407767"
+version = "0.4.5-dev"
+source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.5-dev#68c82315d48447bf79ac8669c69b375a63102b66"
 dependencies = [
  "bincode 2.0.1",
  "bitvec",
@@ -4319,8 +4319,8 @@ dependencies = [
 
 [[package]]
 name = "fluentbase-genesis"
-version = "0.4.4-dev"
-source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.4-dev#f4989123aecfcb38c3ce0e7b1a9eaf4dbd407767"
+version = "0.4.5-dev"
+source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.5-dev#68c82315d48447bf79ac8669c69b375a63102b66"
 dependencies = [
  "alloy-genesis",
  "fluentbase-contracts",
@@ -4332,8 +4332,8 @@ dependencies = [
 
 [[package]]
 name = "fluentbase-revm"
-version = "0.4.4-dev"
-source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.4-dev#f4989123aecfcb38c3ce0e7b1a9eaf4dbd407767"
+version = "0.4.5-dev"
+source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.5-dev#68c82315d48447bf79ac8669c69b375a63102b66"
 dependencies = [
  "fluentbase-runtime",
  "fluentbase-sdk",
@@ -4345,8 +4345,8 @@ dependencies = [
 
 [[package]]
 name = "fluentbase-runtime"
-version = "0.4.4-dev"
-source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.4-dev#f4989123aecfcb38c3ce0e7b1a9eaf4dbd407767"
+version = "0.4.5-dev"
+source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.5-dev#68c82315d48447bf79ac8669c69b375a63102b66"
 dependencies = [
  "ark-bn254",
  "ark-ec",
@@ -4372,8 +4372,8 @@ dependencies = [
 
 [[package]]
 name = "fluentbase-sdk"
-version = "0.4.4-dev"
-source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.4-dev#f4989123aecfcb38c3ce0e7b1a9eaf4dbd407767"
+version = "0.4.5-dev"
+source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.5-dev#68c82315d48447bf79ac8669c69b375a63102b66"
 dependencies = [
  "fluentbase-codec",
  "fluentbase-sdk-derive",
@@ -4383,8 +4383,8 @@ dependencies = [
 
 [[package]]
 name = "fluentbase-sdk-derive"
-version = "0.4.4-dev"
-source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.4-dev#f4989123aecfcb38c3ce0e7b1a9eaf4dbd407767"
+version = "0.4.5-dev"
+source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.5-dev#68c82315d48447bf79ac8669c69b375a63102b66"
 dependencies = [
  "alloy-sol-macro-input",
  "crypto-hashes",
@@ -4397,8 +4397,8 @@ dependencies = [
 
 [[package]]
 name = "fluentbase-sdk-derive-core"
-version = "0.4.4-dev"
-source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.4-dev#f4989123aecfcb38c3ce0e7b1a9eaf4dbd407767"
+version = "0.4.5-dev"
+source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.5-dev#68c82315d48447bf79ac8669c69b375a63102b66"
 dependencies = [
  "alloy-sol-macro-input",
  "anyhow",
@@ -4420,8 +4420,8 @@ dependencies = [
 
 [[package]]
 name = "fluentbase-svm"
-version = "0.4.4-dev"
-source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.4-dev#f4989123aecfcb38c3ce0e7b1a9eaf4dbd407767"
+version = "0.4.5-dev"
+source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.5-dev#68c82315d48447bf79ac8669c69b375a63102b66"
 dependencies = [
  "ark-bn254",
  "arrayref",
@@ -4479,8 +4479,8 @@ dependencies = [
 
 [[package]]
 name = "fluentbase-types"
-version = "0.4.4-dev"
-source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.4-dev#f4989123aecfcb38c3ce0e7b1a9eaf4dbd407767"
+version = "0.4.5-dev"
+source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.5-dev#68c82315d48447bf79ac8669c69b375a63102b66"
 dependencies = [
  "alloy-primitives",
  "alloy-rlp",
@@ -5262,7 +5262,7 @@ dependencies = [
  "js-sys",
  "log",
  "wasm-bindgen",
- "windows-core 0.61.2",
+ "windows-core 0.57.0",
 ]
 
 [[package]]
@@ -5730,7 +5730,7 @@ checksum = "e04d7f318608d35d4b61ddd75cbdaee86b023ebe2bd5a66ee0915f0bf93095a9"
 dependencies = [
  "hermit-abi",
  "libc",
- "windows-sys 0.59.0",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -6134,7 +6134,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "07033963ba89ebaf1584d767badaa2e8fcec21aedea6b8c0346d487d49c28667"
 dependencies = [
  "cfg-if",
- "windows-targets 0.53.3",
+ "windows-targets 0.48.5",
 ]
 
 [[package]]
@@ -7100,7 +7100,7 @@ dependencies = [
 
 [[package]]
 name = "op-reth"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "clap",
  "reth-cli-util",
@@ -8117,7 +8117,7 @@ dependencies = [
  "once_cell",
  "socket2 0.6.0",
  "tracing",
- "windows-sys 0.60.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -8488,7 +8488,7 @@ checksum = "95325155c684b1c89f7765e30bc1c42e4a6da51ca513615660cb8a62ef9a88e3"
 
 [[package]]
 name = "reth"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-rpc-types",
  "aquamarine",
@@ -8535,7 +8535,7 @@ dependencies = [
 
 [[package]]
 name = "reth-basic-payload-builder"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -8558,7 +8558,7 @@ dependencies = [
 
 [[package]]
 name = "reth-bench"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-eips",
  "alloy-json-rpc",
@@ -8597,7 +8597,7 @@ dependencies = [
 
 [[package]]
 name = "reth-chain-state"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -8628,7 +8628,7 @@ dependencies = [
 
 [[package]]
 name = "reth-chainspec"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-chains",
  "alloy-consensus",
@@ -8650,7 +8650,7 @@ dependencies = [
 
 [[package]]
 name = "reth-cli"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-genesis",
  "clap",
@@ -8663,7 +8663,7 @@ dependencies = [
 
 [[package]]
 name = "reth-cli-commands"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "ahash",
  "alloy-chains",
@@ -8743,7 +8743,7 @@ dependencies = [
 
 [[package]]
 name = "reth-cli-runner"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "reth-tasks",
  "tokio",
@@ -8752,7 +8752,7 @@ dependencies = [
 
 [[package]]
 name = "reth-cli-util"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-eips",
  "alloy-primitives",
@@ -8772,7 +8772,7 @@ dependencies = [
 
 [[package]]
 name = "reth-codecs"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -8796,7 +8796,7 @@ dependencies = [
 
 [[package]]
 name = "reth-codecs-derive"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "convert_case 0.7.1",
  "proc-macro2",
@@ -8807,7 +8807,7 @@ dependencies = [
 
 [[package]]
 name = "reth-config"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-primitives",
  "eyre",
@@ -8824,7 +8824,7 @@ dependencies = [
 
 [[package]]
 name = "reth-consensus"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-primitives",
@@ -8836,7 +8836,7 @@ dependencies = [
 
 [[package]]
 name = "reth-consensus-common"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -8850,7 +8850,7 @@ dependencies = [
 
 [[package]]
 name = "reth-consensus-debug-client"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -8874,7 +8874,7 @@ dependencies = [
 
 [[package]]
 name = "reth-db"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-primitives",
@@ -8907,7 +8907,7 @@ dependencies = [
 
 [[package]]
 name = "reth-db-api"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-genesis",
@@ -8937,7 +8937,7 @@ dependencies = [
 
 [[package]]
 name = "reth-db-common"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-genesis",
@@ -8966,7 +8966,7 @@ dependencies = [
 
 [[package]]
 name = "reth-db-models"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-eips",
  "alloy-primitives",
@@ -8983,7 +8983,7 @@ dependencies = [
 
 [[package]]
 name = "reth-discv4"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-primitives",
  "alloy-rlp",
@@ -9010,7 +9010,7 @@ dependencies = [
 
 [[package]]
 name = "reth-discv5"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-primitives",
  "alloy-rlp",
@@ -9035,7 +9035,7 @@ dependencies = [
 
 [[package]]
 name = "reth-dns-discovery"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-chains",
  "alloy-primitives",
@@ -9063,7 +9063,7 @@ dependencies = [
 
 [[package]]
 name = "reth-downloaders"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -9102,7 +9102,7 @@ dependencies = [
 
 [[package]]
 name = "reth-e2e-test-utils"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -9163,7 +9163,7 @@ dependencies = [
 
 [[package]]
 name = "reth-ecies"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "aes",
  "alloy-primitives",
@@ -9193,7 +9193,7 @@ dependencies = [
 
 [[package]]
 name = "reth-engine-local"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-primitives",
@@ -9216,7 +9216,7 @@ dependencies = [
 
 [[package]]
 name = "reth-engine-primitives"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -9240,7 +9240,7 @@ dependencies = [
 
 [[package]]
 name = "reth-engine-service"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "futures",
  "pin-project",
@@ -9270,7 +9270,7 @@ dependencies = [
 
 [[package]]
 name = "reth-engine-tree"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -9340,7 +9340,7 @@ dependencies = [
 
 [[package]]
 name = "reth-engine-util"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-rpc-types-engine",
@@ -9366,7 +9366,7 @@ dependencies = [
 
 [[package]]
 name = "reth-era"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -9388,7 +9388,7 @@ dependencies = [
 
 [[package]]
 name = "reth-era-downloader"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-primitives",
  "bytes",
@@ -9405,7 +9405,7 @@ dependencies = [
 
 [[package]]
 name = "reth-era-utils"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-primitives",
@@ -9434,7 +9434,7 @@ dependencies = [
 
 [[package]]
 name = "reth-errors"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "reth-consensus",
  "reth-execution-errors",
@@ -9444,7 +9444,7 @@ dependencies = [
 
 [[package]]
 name = "reth-eth-wire"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-chains",
  "alloy-consensus",
@@ -9482,7 +9482,7 @@ dependencies = [
 
 [[package]]
 name = "reth-eth-wire-types"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-chains",
  "alloy-consensus",
@@ -9507,7 +9507,7 @@ dependencies = [
 
 [[package]]
 name = "reth-ethereum"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-rpc-types-engine",
  "alloy-rpc-types-eth",
@@ -9546,7 +9546,7 @@ dependencies = [
 
 [[package]]
 name = "reth-ethereum-cli"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "clap",
@@ -9568,7 +9568,7 @@ dependencies = [
 
 [[package]]
 name = "reth-ethereum-consensus"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -9584,7 +9584,7 @@ dependencies = [
 
 [[package]]
 name = "reth-ethereum-engine-primitives"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-eips",
  "alloy-primitives",
@@ -9602,7 +9602,7 @@ dependencies = [
 
 [[package]]
 name = "reth-ethereum-forks"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-eip2124",
  "alloy-hardforks",
@@ -9615,7 +9615,7 @@ dependencies = [
 
 [[package]]
 name = "reth-ethereum-payload-builder"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -9641,7 +9641,7 @@ dependencies = [
 
 [[package]]
 name = "reth-ethereum-primitives"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -9665,7 +9665,7 @@ dependencies = [
 
 [[package]]
 name = "reth-etl"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-primitives",
  "rayon",
@@ -9675,7 +9675,7 @@ dependencies = [
 
 [[package]]
 name = "reth-evm"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -9700,7 +9700,7 @@ dependencies = [
 
 [[package]]
 name = "reth-evm-ethereum"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -9722,7 +9722,7 @@ dependencies = [
 
 [[package]]
 name = "reth-execution-errors"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-evm",
  "alloy-primitives",
@@ -9734,7 +9734,7 @@ dependencies = [
 
 [[package]]
 name = "reth-execution-types"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -9754,7 +9754,7 @@ dependencies = [
 
 [[package]]
 name = "reth-exex"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -9798,7 +9798,7 @@ dependencies = [
 
 [[package]]
 name = "reth-exex-test-utils"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-eips",
  "eyre",
@@ -9830,7 +9830,7 @@ dependencies = [
 
 [[package]]
 name = "reth-exex-types"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-eips",
  "alloy-primitives",
@@ -9847,7 +9847,7 @@ dependencies = [
 
 [[package]]
 name = "reth-fs-util"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "serde",
  "serde_json",
@@ -9856,7 +9856,7 @@ dependencies = [
 
 [[package]]
 name = "reth-invalid-block-hooks"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-primitives",
@@ -9883,7 +9883,7 @@ dependencies = [
 
 [[package]]
 name = "reth-ipc"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "bytes",
  "futures",
@@ -9905,7 +9905,7 @@ dependencies = [
 
 [[package]]
 name = "reth-libmdbx"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "bitflags 2.9.4",
  "byteorder",
@@ -9924,7 +9924,7 @@ dependencies = [
 
 [[package]]
 name = "reth-mdbx-sys"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "bindgen",
  "cc",
@@ -9932,7 +9932,7 @@ dependencies = [
 
 [[package]]
 name = "reth-metrics"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "futures",
  "metrics",
@@ -9943,14 +9943,14 @@ dependencies = [
 
 [[package]]
 name = "reth-net-banlist"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-primitives",
 ]
 
 [[package]]
 name = "reth-net-nat"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "futures-util",
  "if-addrs",
@@ -9964,7 +9964,7 @@ dependencies = [
 
 [[package]]
 name = "reth-network"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -10025,7 +10025,7 @@ dependencies = [
 
 [[package]]
 name = "reth-network-api"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-primitives",
@@ -10049,7 +10049,7 @@ dependencies = [
 
 [[package]]
 name = "reth-network-p2p"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -10071,7 +10071,7 @@ dependencies = [
 
 [[package]]
 name = "reth-network-peers"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-primitives",
  "alloy-rlp",
@@ -10088,7 +10088,7 @@ dependencies = [
 
 [[package]]
 name = "reth-network-types"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-eip2124",
  "humantime-serde",
@@ -10101,7 +10101,7 @@ dependencies = [
 
 [[package]]
 name = "reth-nippy-jar"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "anyhow",
  "bincode 1.3.3",
@@ -10119,7 +10119,7 @@ dependencies = [
 
 [[package]]
 name = "reth-node-api"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-rpc-types-engine",
  "eyre",
@@ -10142,7 +10142,7 @@ dependencies = [
 
 [[package]]
 name = "reth-node-builder"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -10208,7 +10208,7 @@ dependencies = [
 
 [[package]]
 name = "reth-node-core"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -10261,7 +10261,7 @@ dependencies = [
 
 [[package]]
 name = "reth-node-ethereum"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-contract",
@@ -10315,7 +10315,7 @@ dependencies = [
 
 [[package]]
 name = "reth-node-ethstats"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-primitives",
@@ -10338,7 +10338,7 @@ dependencies = [
 
 [[package]]
 name = "reth-node-events"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -10361,7 +10361,7 @@ dependencies = [
 
 [[package]]
 name = "reth-node-metrics"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "eyre",
  "http",
@@ -10383,7 +10383,7 @@ dependencies = [
 
 [[package]]
 name = "reth-node-types"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "reth-chainspec",
  "reth-db-api",
@@ -10395,7 +10395,7 @@ dependencies = [
 
 [[package]]
 name = "reth-op"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "reth-chainspec",
  "reth-cli-util",
@@ -10434,7 +10434,7 @@ dependencies = [
 
 [[package]]
 name = "reth-optimism-chainspec"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-chains",
  "alloy-consensus",
@@ -10461,7 +10461,7 @@ dependencies = [
 
 [[package]]
 name = "reth-optimism-cli"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -10509,7 +10509,7 @@ dependencies = [
 
 [[package]]
 name = "reth-optimism-consensus"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-chains",
  "alloy-consensus",
@@ -10541,7 +10541,7 @@ dependencies = [
 
 [[package]]
 name = "reth-optimism-evm"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -10568,7 +10568,7 @@ dependencies = [
 
 [[package]]
 name = "reth-optimism-forks"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-op-hardforks",
  "alloy-primitives",
@@ -10578,7 +10578,7 @@ dependencies = [
 
 [[package]]
 name = "reth-optimism-node"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -10635,7 +10635,7 @@ dependencies = [
 
 [[package]]
 name = "reth-optimism-payload-builder"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -10673,7 +10673,7 @@ dependencies = [
 
 [[package]]
 name = "reth-optimism-primitives"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -10700,7 +10700,7 @@ dependencies = [
 
 [[package]]
 name = "reth-optimism-rpc"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -10757,7 +10757,7 @@ dependencies = [
 
 [[package]]
 name = "reth-optimism-storage"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-primitives",
@@ -10775,7 +10775,7 @@ dependencies = [
 
 [[package]]
 name = "reth-optimism-txpool"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -10812,7 +10812,7 @@ dependencies = [
 
 [[package]]
 name = "reth-payload-builder"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-primitives",
@@ -10832,7 +10832,7 @@ dependencies = [
 
 [[package]]
 name = "reth-payload-builder-primitives"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "pin-project",
  "reth-payload-primitives",
@@ -10843,7 +10843,7 @@ dependencies = [
 
 [[package]]
 name = "reth-payload-primitives"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-eips",
  "alloy-primitives",
@@ -10862,7 +10862,7 @@ dependencies = [
 
 [[package]]
 name = "reth-payload-util"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-primitives",
@@ -10871,7 +10871,7 @@ dependencies = [
 
 [[package]]
 name = "reth-payload-validator"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-rpc-types-engine",
@@ -10880,7 +10880,7 @@ dependencies = [
 
 [[package]]
 name = "reth-primitives"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -10902,7 +10902,7 @@ dependencies = [
 
 [[package]]
 name = "reth-primitives-traits"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -10940,7 +10940,7 @@ dependencies = [
 
 [[package]]
 name = "reth-provider"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -10989,7 +10989,7 @@ dependencies = [
 
 [[package]]
 name = "reth-prune"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -11021,7 +11021,7 @@ dependencies = [
 
 [[package]]
 name = "reth-prune-types"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-primitives",
  "arbitrary",
@@ -11040,7 +11040,7 @@ dependencies = [
 
 [[package]]
 name = "reth-ress-protocol"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-primitives",
@@ -11066,7 +11066,7 @@ dependencies = [
 
 [[package]]
 name = "reth-ress-provider"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-primitives",
@@ -11092,7 +11092,7 @@ dependencies = [
 
 [[package]]
 name = "reth-revm"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-primitives",
@@ -11106,7 +11106,7 @@ dependencies = [
 
 [[package]]
 name = "reth-rpc"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-dyn-abi",
@@ -11185,7 +11185,7 @@ dependencies = [
 
 [[package]]
 name = "reth-rpc-api"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-eips",
  "alloy-genesis",
@@ -11212,7 +11212,7 @@ dependencies = [
 
 [[package]]
 name = "reth-rpc-api-testing-util"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-eips",
  "alloy-primitives",
@@ -11231,7 +11231,7 @@ dependencies = [
 
 [[package]]
 name = "reth-rpc-builder"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-eips",
  "alloy-network",
@@ -11286,7 +11286,7 @@ dependencies = [
 
 [[package]]
 name = "reth-rpc-convert"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-json-rpc",
@@ -11310,7 +11310,7 @@ dependencies = [
 
 [[package]]
 name = "reth-rpc-e2e-tests"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-genesis",
  "alloy-rpc-types-engine",
@@ -11330,7 +11330,7 @@ dependencies = [
 
 [[package]]
 name = "reth-rpc-engine-api"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-eips",
  "alloy-primitives",
@@ -11366,7 +11366,7 @@ dependencies = [
 
 [[package]]
 name = "reth-rpc-eth-api"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-dyn-abi",
@@ -11410,7 +11410,7 @@ dependencies = [
 
 [[package]]
 name = "reth-rpc-eth-types"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -11454,7 +11454,7 @@ dependencies = [
 
 [[package]]
 name = "reth-rpc-layer"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-rpc-types-engine",
  "http",
@@ -11471,7 +11471,7 @@ dependencies = [
 
 [[package]]
 name = "reth-rpc-server-types"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-eips",
  "alloy-primitives",
@@ -11486,7 +11486,7 @@ dependencies = [
 
 [[package]]
 name = "reth-stages"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -11547,7 +11547,7 @@ dependencies = [
 
 [[package]]
 name = "reth-stages-api"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-eips",
  "alloy-primitives",
@@ -11576,7 +11576,7 @@ dependencies = [
 
 [[package]]
 name = "reth-stages-types"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-primitives",
  "arbitrary",
@@ -11593,7 +11593,7 @@ dependencies = [
 
 [[package]]
 name = "reth-stateless"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-primitives",
@@ -11618,7 +11618,7 @@ dependencies = [
 
 [[package]]
 name = "reth-static-file"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-primitives",
  "assert_matches",
@@ -11642,7 +11642,7 @@ dependencies = [
 
 [[package]]
 name = "reth-static-file-types"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-primitives",
  "clap",
@@ -11654,7 +11654,7 @@ dependencies = [
 
 [[package]]
 name = "reth-storage-api"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -11677,7 +11677,7 @@ dependencies = [
 
 [[package]]
 name = "reth-storage-errors"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-eips",
  "alloy-primitives",
@@ -11692,7 +11692,7 @@ dependencies = [
 
 [[package]]
 name = "reth-storage-rpc-provider"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -11721,7 +11721,7 @@ dependencies = [
 
 [[package]]
 name = "reth-tasks"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "auto_impl",
  "dyn-clone",
@@ -11738,7 +11738,7 @@ dependencies = [
 
 [[package]]
 name = "reth-testing-utils"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -11753,7 +11753,7 @@ dependencies = [
 
 [[package]]
 name = "reth-tokio-util"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "tokio",
  "tokio-stream",
@@ -11762,7 +11762,7 @@ dependencies = [
 
 [[package]]
 name = "reth-tracing"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "clap",
  "eyre",
@@ -11776,7 +11776,7 @@ dependencies = [
 
 [[package]]
 name = "reth-tracing-otlp"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "opentelemetry",
  "opentelemetry-otlp",
@@ -11789,7 +11789,7 @@ dependencies = [
 
 [[package]]
 name = "reth-transaction-pool"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -11836,7 +11836,7 @@ dependencies = [
 
 [[package]]
 name = "reth-trie"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -11868,7 +11868,7 @@ dependencies = [
 
 [[package]]
 name = "reth-trie-common"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-genesis",
@@ -11900,7 +11900,7 @@ dependencies = [
 
 [[package]]
 name = "reth-trie-db"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-consensus",
  "alloy-primitives",
@@ -11926,7 +11926,7 @@ dependencies = [
 
 [[package]]
 name = "reth-trie-parallel"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-primitives",
  "alloy-rlp",
@@ -11955,7 +11955,7 @@ dependencies = [
 
 [[package]]
 name = "reth-trie-sparse"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-primitives",
  "alloy-rlp",
@@ -11987,7 +11987,7 @@ dependencies = [
 
 [[package]]
 name = "reth-trie-sparse-parallel"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "alloy-primitives",
  "alloy-rlp",
@@ -12014,7 +12014,7 @@ dependencies = [
 
 [[package]]
 name = "reth-zstd-compressors"
-version = "0.4.3-dev"
+version = "0.4.4-dev"
 dependencies = [
  "zstd",
 ]
@@ -12459,7 +12459,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys 0.4.15",
- "windows-sys 0.59.0",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -12472,7 +12472,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys 0.11.0",
- "windows-sys 0.61.0",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -12530,7 +12530,7 @@ dependencies = [
  "security-framework",
  "security-framework-sys",
  "webpki-root-certs 0.26.11",
- "windows-sys 0.59.0",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -14039,7 +14039,7 @@ dependencies = [
  "getrandom 0.3.3",
  "once_cell",
  "rustix 1.1.2",
- "windows-sys 0.61.0",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -14694,7 +14694,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "319c70195101a93f56db4c74733e272d720768e13471f400c78406a326b172b0"
 dependencies = [
  "cc",
- "windows-targets 0.52.6",
+ "windows-targets 0.48.5",
 ]
 
 [[package]]
@@ -15660,7 +15660,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.61.0",
+ "windows-sys 0.48.0",
 ]
 
 [[package]]
