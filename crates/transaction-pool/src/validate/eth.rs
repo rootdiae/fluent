@@ -30,6 +30,7 @@ use reth_primitives_traits::{
 };
 use reth_storage_api::{AccountInfoReader, StateProviderFactory};
 use reth_tasks::TaskSpawner;
+use revm_primitives::wasm::wasm_max_code_size;
 use std::{
     marker::PhantomData,
     sync::{
@@ -371,8 +372,11 @@ where
 
         // Check whether the init code size has been exceeded.
         if self.fork_tracker.is_shanghai_activated() {
-            if let Err(err) = transaction.ensure_max_init_code_size(MAX_INIT_CODE_BYTE_SIZE) {
-                return Err(TransactionValidationOutcome::Invalid(transaction, err))
+            // validate max init code size
+            let max_init_code_size =
+                wasm_max_code_size(&transaction.input()).unwrap_or(MAX_INIT_CODE_BYTE_SIZE);
+            if let Err(err) = transaction.ensure_max_init_code_size(max_init_code_size) {
+                return Err(TransactionValidationOutcome::Invalid(transaction, err));
             }
         }
 
