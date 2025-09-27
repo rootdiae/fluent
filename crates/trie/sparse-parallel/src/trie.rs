@@ -2452,7 +2452,7 @@ mod tests {
     #[derive(Debug, Clone)]
     struct MockTrieNodeProvider {
         /// Mapping from path to revealed node data
-        nodes: HashMap<Nibbles, RevealedNode, DefaultHashBuilder>,
+        nodes: HashMap<Nibbles, RevealedNode, RandomState>,
     }
 
     impl MockTrieNodeProvider {

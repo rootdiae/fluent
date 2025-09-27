@@ -52,9 +52,9 @@ impl Account {
     /// After `SpuriousDragon` empty account is defined as account with nonce == 0 && balance == 0
     /// && bytecode = None (or hash is [`KECCAK_EMPTY`]).
     pub fn is_empty(&self) -> bool {
-        self.nonce == 0 &&
-            self.balance.is_zero() &&
-            self.bytecode_hash.is_none_or(|hash| hash == KECCAK_EMPTY)
+        self.nonce == 0
+            && self.balance.is_zero()
+            && self.bytecode_hash.is_none_or(|hash| hash == KECCAK_EMPTY)
     }
 
     /// Returns an account bytecode's hash.
@@ -129,14 +129,14 @@ impl reth_codecs::Compact for Bytecode {
         B: bytes::BufMut + AsMut<[u8]>,
     {
         use compact_ids::{
-            EIP7702_BYTECODE_ID, LEGACY_ANALYZED_BYTECODE_ID,
-            OWNABLE_ACCOUNT_BYTECODE_ID, RWASM_BYTECODE_ID,
+            EIP7702_BYTECODE_ID, LEGACY_ANALYZED_BYTECODE_ID, OWNABLE_ACCOUNT_BYTECODE_ID,
+            RWASM_BYTECODE_ID,
         };
 
         let bytecode = match &self.0 {
             RevmBytecode::LegacyAnalyzed(analyzed) => analyzed.bytecode(),
             RevmBytecode::Eip7702(eip7702) => eip7702.raw(),
-            RevmBytecode::Rwasm(bytes) => bytes,
+            RevmBytecode::Rwasm(bytes) => bytes.raw(),
             RevmBytecode::OwnableAccount(account) => account.raw(),
         };
         buf.put_u32(bytecode.len() as u32);
