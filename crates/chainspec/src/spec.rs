@@ -304,7 +304,7 @@ pub static DEV: LazyLock<Arc<ChainSpec>> = LazyLock::new(|| {
 
 /// Fluent Developer Preview
 pub static DEVELOPER_PREVIEW: LazyLock<Arc<ChainSpec>> = LazyLock::new(|| {
-    let json_file_compressed = include_bytes!("../res/genesis/genesis-v0.4.5-dev.json.gz");
+    let json_file_compressed = include_bytes!("../res/genesis/genesis-v0.4.1-dev.json.gz");
     use flate2::read::GzDecoder;
     let mut decoder = GzDecoder::new(&json_file_compressed[..]);
     let mut json_string = String::new();
