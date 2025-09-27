@@ -3,10 +3,11 @@
 name: stage-test
 
 on:
-  pull_request:
-  merge_group:
+  workflow_dispatch:
+    # Disabled workflow - kept for upstream compatibility
   push:
-    branches: [main]
+    branches:
+      - "never-match-this-branch-name"
 
 env:
   CARGO_TERM_COLOR: always

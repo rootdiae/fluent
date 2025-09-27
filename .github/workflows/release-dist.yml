@@ -4,8 +4,11 @@
 name: release externally
 
 on:
-  release:
-    types: [ published ]
+  workflow_dispatch:
+    # Disabled workflow - kept for upstream compatibility
+  push:
+    branches:
+      - "never-match-this-branch-name"
 
 jobs:
   release-homebrew:

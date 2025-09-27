@@ -17,7 +17,6 @@ use reth_ethereum::{
             interpreter::interpreter::EthInterpreter,
             precompile::{PrecompileFn, PrecompileOutput, PrecompileResult, Precompiles},
             primitives::hardfork::SpecId,
-            MainBuilder, MainContext,
         },
         EthEvm, EthEvmConfig,
     },
@@ -33,6 +32,7 @@ use reth_ethereum::{
 };
 use reth_tracing::{RethTracer, Tracer};
 use std::sync::OnceLock;
+use alloy_evm::fluentbase_revm::{DefaultRwasm, RwasmBuilder};
 
 /// Custom EVM configuration.
 #[derive(Debug, Clone, Default)]
@@ -51,11 +51,11 @@ impl EvmFactory for MyEvmFactory {
 
     fn create_evm<DB: Database>(&self, db: DB, input: EvmEnv) -> Self::Evm<DB, NoOpInspector> {
         let spec = input.cfg_env.spec;
-        let mut evm = Context::mainnet()
+        let mut evm = Context::rwasm() 
             .with_db(db)
             .with_cfg(input.cfg_env)
             .with_block(input.block_env)
-            .build_mainnet_with_inspector(NoOpInspector {})
+            .build_rwasm_with_inspector(NoOpInspector {}) // ИЗМЕНЕНО: было build_mainnet_with_inspector
             .with_precompiles(PrecompilesMap::from_static(EthPrecompiles::default().precompiles));
 
         if spec == SpecId::PRAGUE {

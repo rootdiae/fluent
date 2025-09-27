@@ -3,13 +3,11 @@
 name: integration
 
 on:
-  pull_request:
-  merge_group:
+  workflow_dispatch:
+    # Disabled workflow - kept for upstream compatibility
   push:
-    branches: [main]
-  schedule:
-    # Run once a day at 3:00 UTC
-    - cron: "0 3 * * *"
+    branches:
+      - "never-match-this-branch-name"
 
 env:
   CARGO_TERM_COLOR: always

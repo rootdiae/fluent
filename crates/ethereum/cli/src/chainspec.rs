@@ -6,7 +6,7 @@ use std::sync::Arc;
 
 /// Chains supported by reth. First value should be used as the default.
 pub const SUPPORTED_CHAINS: &[&str] =
-    &["mainnet", "sepolia", "holesky", "hoodi", "dev", "developer-preview", "testnet"];
+    &["mainnet", "sepolia", "holesky", "hoodi", "dev", "fluent-devnet", "fluent-testnet"];
 
 /// Clap value parser for [`ChainSpec`]s.
 ///
@@ -19,8 +19,8 @@ pub fn chain_value_parser(s: &str) -> eyre::Result<Arc<ChainSpec>, eyre::Error> 
         "holesky" => HOLESKY.clone(),
         "hoodi" => HOODI.clone(),
         "dev" => DEV.clone(),
-        "developer-preview" => DEVELOPER_PREVIEW.clone(),
-        "testnet" => FLUENT_TESTNET.clone(),
+        "fluent-devnet" => DEVELOPER_PREVIEW.clone(),
+        "fluent-testnet" => FLUENT_TESTNET.clone(),
         _ => Arc::new(parse_genesis(s)?.into()),
     })
 }

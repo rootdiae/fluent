@@ -1,6 +1,6 @@
 use crate::stages::MERKLE_STAGE_DEFAULT_INCREMENTAL_THRESHOLD;
 use alloy_consensus::{BlockHeader, Header};
-use alloy_primitives::BlockNumber;
+use alloy_primitives::{address, Address, BlockNumber};
 use num_traits::Zero;
 use reth_config::config::ExecutionConfig;
 use reth_consensus::{ConsensusError, FullConsensus};
@@ -13,7 +13,8 @@ use reth_provider::{
     providers::{StaticFileProvider, StaticFileWriter},
     BlockHashReader, BlockReader, DBProvider, ExecutionOutcome, HeaderProvider,
     LatestStateProviderRef, OriginalValuesKnown, ProviderError, StateCommitmentProvider,
-    StateWriter, StaticFileProviderFactory, StatsReader, StorageLocation, TransactionVariant,
+    StateProvider, StateWriter, StaticFileProviderFactory, StatsReader, StorageLocation,
+    TransactionVariant,
 };
 use reth_revm::database::StateProviderDatabase;
 use reth_stages_api::{
@@ -657,10 +658,12 @@ pub fn calculate_gas_used_from_headers<N: NodePrimitives>(
 mod tests {
     use super::*;
     use crate::{stages::MERKLE_STAGE_DEFAULT_REBUILD_THRESHOLD, test_utils::TestStageDB};
-    use alloy_primitives::{address, hex_literal::hex, keccak256, Address, B256, U256};
+    use alloy_primitives::{address, hex_literal::hex, Address, Sealable, B256, U256};
     use alloy_rlp::Decodable;
     use assert_matches::assert_matches;
-    use reth_chainspec::ChainSpecBuilder;
+    use reth_chainspec::{ChainSpecBuilder, DEVELOPER_PREVIEW};
+    use reth_db::test_utils::TempDatabase;
+    use reth_db::DatabaseEnv;
     use reth_db_api::{
         models::AccountBeforeTx,
         transaction::{DbTx, DbTxMut},
@@ -669,13 +672,18 @@ mod tests {
     use reth_ethereum_primitives::Block;
     use reth_evm_ethereum::EthEvmConfig;
     use reth_primitives_traits::{Account, Bytecode, SealedBlock, StorageEntry};
+    use reth_provider::test_utils::{
+        create_test_provider_factory_with_chain_spec, MockNodeTypesWithDB,
+    };
     use reth_provider::{
         test_utils::create_test_provider_factory, AccountReader, DatabaseProviderFactory,
-        ReceiptProvider, StaticFileProviderFactory,
+        DatabaseProviderRW, ReceiptProvider, StaticFileProviderFactory,
     };
     use reth_prune::PruneModes;
     use reth_prune_types::{PruneMode, ReceiptsLogPruneConfig};
+    use reth_revm::database::EvmStateProvider;
     use reth_stages_api::StageUnitCheckpoint;
+    use reth_storage_errors::db::DatabaseError;
     use std::collections::BTreeMap;
 
     fn stage() -> ExecutionStage<EthEvmConfig> {
@@ -684,6 +692,24 @@ mod tests {
         let consensus = Arc::new(EthBeaconConsensus::new(Arc::new(
             ChainSpecBuilder::mainnet().berlin_activated().build(),
         )));
+        ExecutionStage::new(
+            evm_config,
+            consensus,
+            ExecutionStageThresholds {
+                max_blocks: Some(100),
+                max_changes: None,
+                max_cumulative_gas: None,
+                max_duration: None,
+            },
+            MERKLE_STAGE_DEFAULT_REBUILD_THRESHOLD,
+            ExExManagerHandle::empty(),
+        )
+    }
+    fn stage_fluent_devnet() -> ExecutionStage<EthEvmConfig> {
+        let chain_spec = DEVELOPER_PREVIEW.clone();
+        let evm_config = EthEvmConfig::new(chain_spec.clone());
+        let consensus = Arc::new(EthBeaconConsensus::new(chain_spec));
+
         ExecutionStage::new(
             evm_config,
             consensus,
@@ -838,15 +864,38 @@ mod tests {
         }) if total == block.gas_used);
     }
 
+    fn insert_fluent_precompiles(
+        provider: &DatabaseProviderRW<Arc<TempDatabase<DatabaseEnv>>, MockNodeTypesWithDB>,
+    ) -> Result<(), DatabaseError> {
+        for (addr, genesis_acc) in &DEVELOPER_PREVIEW.genesis.alloc {
+            if let Some(code) = &genesis_acc.code {
+                // add acc
+                provider
+                    .tx_ref()
+                    .put::<tables::PlainAccountState>(addr.clone(), Account::from(genesis_acc))?;
+                // set code
+                let bytecode = reth_revm::bytecode::Bytecode::new_raw(code.clone());
+                let code_hash = bytecode.hash_slow();
+                provider.tx_ref().put::<tables::Bytecodes>(code_hash, Bytecode(bytecode))?;
+            }
+        }
+        Ok(())
+    }
+
     #[tokio::test]
     async fn sanity_execution_of_block() {
-        let factory = create_test_provider_factory();
+        let chain_spec = DEVELOPER_PREVIEW.clone();
+        let factory = create_test_provider_factory_with_chain_spec(chain_spec.clone());
         let provider = factory.provider_rw().unwrap();
         let input = ExecInput { target: Some(1), checkpoint: None };
-        let mut genesis_rlp = hex!("f901faf901f5a00000000000000000000000000000000000000000000000000000000000000000a01dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347942adc25665018aa1fe0e6bc666dac8fc2697ff9baa045571b40ae66ca7480791bbb2887286e4e4c4b1b298b191c889d6959023a32eda056e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421a056e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421b901000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000083020000808502540be400808000a00000000000000000000000000000000000000000000000000000000000000000880000000000000000c0c0").as_slice();
+
+        let mut genesis_rlp = hex!("f90265f9025fa00000000000000000000000000000000000000000000000000000000000000000a01dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347942adc25665018aa1fe0e6bc666dac8fc2697ff9baa0ee57ccdb1676520edae7fb2fe7f743d1705b9bd8a33e0d563fdbd477b0f9043ca056e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421a056e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421b901000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080808401c9c38080846490fdd280a00000000000000000000000000000000000000000000000000000000000000000880000000000000000843b9aca00a056e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b4218080a00000000000000000000000000000000000000000000000000000000000000000a0e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855c0c0c0").as_slice();
         let genesis = SealedBlock::<Block>::decode(&mut genesis_rlp).unwrap();
-        let mut block_rlp = hex!("f90262f901f9a075c371ba45999d87f4542326910a11af515897aebce5265d3f6acd1f1161f82fa01dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347942adc25665018aa1fe0e6bc666dac8fc2697ff9baa098f2dcd87c8ae4083e7017a05456c14eea4b1db2032126e27b3b1563d57d7cc0a08151d548273f6683169524b66ca9fe338b9ce42bc3540046c828fd939ae23bcba03f4e5c2ec5b2170b711d97ee755c160457bb58d8daa338e835ec02ae6860bbabb901000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000083020000018502540be40082a8798203e800a00000000000000000000000000000000000000000000000000000000000000000880000000000000000f863f861800a8405f5e10094100000000000000000000000000000000000000080801ba07e09e26678ed4fac08a249ebe8ed680bf9051a5e14ad223e4b2b9d26e0208f37a05f6e3f188e3e6eab7d7d3b6568f5eac7d687b08d307d3154ccd8c87b4630509bc0").as_slice();
+
+        let mut block_rlp = hex!("f902f0f90270a0d57ae1b2d53ea96754ffe9fa03852407ab63290c2897a2d10b08746378441895a01dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347942adc25665018aa1fe0e6bc666dac8fc2697ff9baa073731a7ae966d1dfa1da1a3b8ab9c92e37aa3c833083ed7715af2da2b50dfe3fa0684743a192d51ee1318d05e209c135fd5d22e97e5cee62cbbed905711e36d61ea0fed227b161f57e90a1e65eb5f6d69c0e3ee022bd16fdc277c0f725fe449e7ebfb901000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080018402625a0082a95d8203e895726574682f76302e342e352d6465762f6c696e7578a0c5bfdaa42e27d39b1c4450a8b1fb314a1b72a9a6a7ad1d11c2f5fd1341c5ad7e88000000000000000007a056e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b4218080a0ac219f271ae614bef34d5d49135dd104b25f8dd23c2d8aacbbe245ceed5ef28fa0e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855f879b87702f87482520180010f830129d1941000000000000000000000000000000000000000808f5a465a905090036002900360015500c080a0e8ceb5e0a1d41a34c238ebb611f45305f07323f7cf899b5119804bb7c27bb032a02713b944364d3183c7f7caa0c2f4c2e0d16ea6f268466a42a9494732e4cd99e5c0c0").as_slice();
         let block = SealedBlock::<Block>::decode(&mut block_rlp).unwrap();
+
+        insert_fluent_precompiles(&provider).unwrap();
         provider.insert_historical_block(genesis.try_recover().unwrap()).unwrap();
         provider.insert_historical_block(block.clone().try_recover().unwrap()).unwrap();
         provider
@@ -870,22 +919,33 @@ mod tests {
         let db_tx = provider.tx_ref();
         let acc1 = address!("0x1000000000000000000000000000000000000000");
         let acc2 = address!("0xa94f5374fce5edbc8e2a8697c15331677e6ebf0b");
-        let code = hex!("5a465a905090036002900360015500");
         let balance = U256::from(0x3635c9adc5dea00000u128);
-        let code_hash = keccak256(code);
+        let code = reth_revm::bytecode::Bytecode::new_raw(
+            hex!(
+                "ef44" // OWNABLE_ACCOUNT_MAGIC_BYTES
+                "00"   // version
+                "0000000000000000000000000000000000520001" // EVM RUNTIME
+                "f76eb312ab34bfe18b6c4dd804f2fda269d781b47e4189225ce0296958e8d9e5" // keccak256(init_code)
+                "5a465a905090036002900360015500" // init_code
+            )
+            .into(),
+        );
+        let code_hash = code.hash_slow();
+
         db_tx
             .put::<tables::PlainAccountState>(
                 acc1,
                 Account { nonce: 0, balance: U256::ZERO, bytecode_hash: Some(code_hash) },
             )
             .unwrap();
+
         db_tx
             .put::<tables::PlainAccountState>(
                 acc2,
                 Account { nonce: 0, balance, bytecode_hash: None },
             )
             .unwrap();
-        db_tx.put::<tables::Bytecodes>(code_hash, Bytecode::new_raw(code.to_vec().into())).unwrap();
+        db_tx.put::<tables::Bytecodes>(code_hash, Bytecode::new_raw(code.bytes())).unwrap();
         provider.commit().unwrap();
 
         // execute
@@ -907,7 +967,7 @@ mod tests {
                 mode.receipts_log_filter = random_filter.clone();
             }
 
-            let mut execution_stage = stage();
+            let mut execution_stage = stage_fluent_devnet();
             provider.set_prune_modes(mode.clone().unwrap_or_default());
 
             let output = execution_stage.execute(&provider, input).unwrap();
@@ -938,13 +998,13 @@ mod tests {
                 Account { balance: U256::ZERO, nonce: 0x00, bytecode_hash: Some(code_hash) };
             let account2 = address!("0x2adc25665018aa1fe0e6bc666dac8fc2697ff9ba");
             let account2_info = Account {
-                balance: U256::from(0x1bc16d674ece94bau128),
+                balance: U256::from(43357), // gas used
                 nonce: 0x00,
                 bytecode_hash: None,
             };
             let account3 = address!("0xa94f5374fce5edbc8e2a8697c15331677e6ebf0b");
             let account3_info = Account {
-                balance: U256::from(0x3635c9adc5de996b46u128),
+                balance: U256::from(0x3635c9adc5de9ab518_u128), // initial balance - gas used * gas price (min(max_priority_fee_per_gas, max_fee_per_gas - base_fee))
                 nonce: 0x01,
                 bytecode_hash: None,
             };
@@ -985,10 +1045,13 @@ mod tests {
         let factory = create_test_provider_factory();
         let provider = factory.provider_rw().unwrap();
         let input = ExecInput { target: Some(1), checkpoint: None };
-        let mut genesis_rlp = hex!("f901faf901f5a00000000000000000000000000000000000000000000000000000000000000000a01dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347942adc25665018aa1fe0e6bc666dac8fc2697ff9baa045571b40ae66ca7480791bbb2887286e4e4c4b1b298b191c889d6959023a32eda056e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421a056e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421b901000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000083020000808502540be400808000a00000000000000000000000000000000000000000000000000000000000000000880000000000000000c0c0").as_slice();
+
+        let mut genesis_rlp = hex!("f90265f9025fa00000000000000000000000000000000000000000000000000000000000000000a01dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347942adc25665018aa1fe0e6bc666dac8fc2697ff9baa0ee57ccdb1676520edae7fb2fe7f743d1705b9bd8a33e0d563fdbd477b0f9043ca056e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421a056e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421b901000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080808401c9c38080846490fdd280a00000000000000000000000000000000000000000000000000000000000000000880000000000000000843b9aca00a056e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b4218080a00000000000000000000000000000000000000000000000000000000000000000a0e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855c0c0c0").as_slice();
         let genesis = SealedBlock::<Block>::decode(&mut genesis_rlp).unwrap();
-        let mut block_rlp = hex!("f90262f901f9a075c371ba45999d87f4542326910a11af515897aebce5265d3f6acd1f1161f82fa01dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347942adc25665018aa1fe0e6bc666dac8fc2697ff9baa098f2dcd87c8ae4083e7017a05456c14eea4b1db2032126e27b3b1563d57d7cc0a08151d548273f6683169524b66ca9fe338b9ce42bc3540046c828fd939ae23bcba03f4e5c2ec5b2170b711d97ee755c160457bb58d8daa338e835ec02ae6860bbabb901000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000083020000018502540be40082a8798203e800a00000000000000000000000000000000000000000000000000000000000000000880000000000000000f863f861800a8405f5e10094100000000000000000000000000000000000000080801ba07e09e26678ed4fac08a249ebe8ed680bf9051a5e14ad223e4b2b9d26e0208f37a05f6e3f188e3e6eab7d7d3b6568f5eac7d687b08d307d3154ccd8c87b4630509bc0").as_slice();
+
+        let mut block_rlp = hex!("f902f0f90270a0d57ae1b2d53ea96754ffe9fa03852407ab63290c2897a2d10b08746378441895a01dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347942adc25665018aa1fe0e6bc666dac8fc2697ff9baa073731a7ae966d1dfa1da1a3b8ab9c92e37aa3c833083ed7715af2da2b50dfe3fa0684743a192d51ee1318d05e209c135fd5d22e97e5cee62cbbed905711e36d61ea0fed227b161f57e90a1e65eb5f6d69c0e3ee022bd16fdc277c0f725fe449e7ebfb901000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080018402625a0082a95d8203e895726574682f76302e342e352d6465762f6c696e7578a0c5bfdaa42e27d39b1c4450a8b1fb314a1b72a9a6a7ad1d11c2f5fd1341c5ad7e88000000000000000007a056e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b4218080a0ac219f271ae614bef34d5d49135dd104b25f8dd23c2d8aacbbe245ceed5ef28fa0e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855f879b87702f87482520180010f830129d1941000000000000000000000000000000000000000808f5a465a905090036002900360015500c080a0e8ceb5e0a1d41a34c238ebb611f45305f07323f7cf899b5119804bb7c27bb032a02713b944364d3183c7f7caa0c2f4c2e0d16ea6f268466a42a9494732e4cd99e5c0c0").as_slice();
         let block = SealedBlock::<Block>::decode(&mut block_rlp).unwrap();
+        insert_fluent_precompiles(&provider).unwrap();
         provider.insert_historical_block(genesis.try_recover().unwrap()).unwrap();
         provider.insert_historical_block(block.clone().try_recover().unwrap()).unwrap();
         provider
@@ -1007,10 +1070,18 @@ mod tests {
         provider.commit().unwrap();
 
         // variables
-        let code = hex!("5a465a905090036002900360015500");
+        let code = reth_revm::bytecode::Bytecode::new_raw(
+            hex!(
+                "ef44" // OWNABLE_ACCOUNT_MAGIC_BYTES
+                "00"   // version
+                "0000000000000000000000000000000000520001" // EVM RUNTIME
+                "f76eb312ab34bfe18b6c4dd804f2fda269d781b47e4189225ce0296958e8d9e5" // keccak256(init_code)
+                "5a465a905090036002900360015500" // init_code
+            )
+            .into(),
+        );
         let balance = U256::from(0x3635c9adc5dea00000u128);
-        let code_hash = keccak256(code);
-        // pre state
+        let code_hash = code.hash_slow();
         let provider = factory.provider_rw().unwrap();
 
         let db_tx = provider.tx_ref();
@@ -1020,8 +1091,9 @@ mod tests {
         let acc2_info = Account { nonce: 0, balance, bytecode_hash: None };
 
         db_tx.put::<tables::PlainAccountState>(acc1, acc1_info).unwrap();
+
         db_tx.put::<tables::PlainAccountState>(acc2, acc2_info).unwrap();
-        db_tx.put::<tables::Bytecodes>(code_hash, Bytecode::new_raw(code.to_vec().into())).unwrap();
+        db_tx.put::<tables::Bytecodes>(code_hash, Bytecode::new_raw(code.bytes())).unwrap();
         provider.commit().unwrap();
 
         // execute
@@ -1043,7 +1115,7 @@ mod tests {
             }
 
             // Test Execution
-            let mut execution_stage = stage();
+            let mut execution_stage = stage_fluent_devnet();
             provider.set_prune_modes(mode.clone().unwrap_or_default());
 
             let result = execution_stage.execute(&provider, input).unwrap();
@@ -1093,10 +1165,25 @@ mod tests {
         let test_db = TestStageDB::default();
         let provider = test_db.factory.database_provider_rw().unwrap();
         let input = ExecInput { target: Some(1), checkpoint: None };
-        let mut genesis_rlp = hex!("f901f8f901f3a00000000000000000000000000000000000000000000000000000000000000000a01dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347942adc25665018aa1fe0e6bc666dac8fc2697ff9baa0c9ceb8372c88cb461724d8d3d87e8b933f6fc5f679d4841800e662f4428ffd0da056e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421a056e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421b90100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008302000080830f4240808000a00000000000000000000000000000000000000000000000000000000000000000880000000000000000c0c0").as_slice();
+        let beneficiary_address = address!("0x2adc25665018aa1fe0e6bc666dac8fc2697ff9ba");
+
+        let mut genesis_rlp = hex!("f90265f9025fa00000000000000000000000000000000000000000000000000000000000000000a01dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347942adc25665018aa1fe0e6bc666dac8fc2697ff9baa0ee57ccdb1676520edae7fb2fe7f743d1705b9bd8a33e0d563fdbd477b0f9043ca056e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421a056e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421b901000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080808401c9c38080846490fdd280a00000000000000000000000000000000000000000000000000000000000000000880000000000000000843b9aca00a056e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b4218080a00000000000000000000000000000000000000000000000000000000000000000a0e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855c0c0c0").as_slice();
         let genesis = SealedBlock::<Block>::decode(&mut genesis_rlp).unwrap();
-        let mut block_rlp = hex!("f9025ff901f7a0c86e8cc0310ae7c531c758678ddbfd16fc51c8cef8cec650b032de9869e8b94fa01dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347942adc25665018aa1fe0e6bc666dac8fc2697ff9baa050554882fbbda2c2fd93fdc466db9946ea262a67f7a76cc169e714f105ab583da00967f09ef1dfed20c0eacfaa94d5cd4002eda3242ac47eae68972d07b106d192a0e3c8b47fbfc94667ef4cceb17e5cc21e3b1eebd442cebb27f07562b33836290db90100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008302000001830f42408238108203e800a00000000000000000000000000000000000000000000000000000000000000000880000000000000000f862f860800a83061a8094095e7baea6a6c7c4c2dfeb977efac326af552d8780801ba072ed817487b84ba367d15d2f039b5fc5f087d0a8882fbdf73e8cb49357e1ce30a0403d800545b8fc544f92ce8124e2255f8c3c6af93f28243a120585d4c4c6a2a3c0").as_slice();
+        let mut block_rlp = hex!("f902f7f90270a0d57ae1b2d53ea96754ffe9fa03852407ab63290c2897a2d10b08746378441895a01dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347942adc25665018aa1fe0e6bc666dac8fc2697ff9baa052e73ad44020ace03731486859266ac410399a4424bd32324cfebaa241ca73f2a0c949cca4fc3037a0575ff684da51bd02818a33880fb1b79f95033c107b36fb96a034c3d3d3f68d47c181d27fb9a1f15bac848e5c0fa8a76184303f5dea6f1d0bd0b901000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080018402625a0082d33b8203e895726574682f76302e342e352d6465762f6c696e7578a09ac89361a6cfe1d73bb66c4a49b3a8aa746d191b5b8810efe02cfb513dc07db988000000000000000007a056e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b4218080a0d17a15194087fe12b165ddccfaabd689ba0424a7eabc14ba364a158444cbe115a0e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855f880b87e02f87b82520180010f82fb9c94095e7baea6a6c7c4c2dfeb977efac326af552d87809873095e7baea6a6c7c4c2dfeb977efac326af552d8731ff00c0809f8ed70159911e655d0f745a32c1f9e3782c952b64bb83d14846f23ed35004a6a017f96b3e505011f2e6bbafd00bfba0328d7bc8520154df6e23f496d16226ce55c0c0").as_slice();
         let block = SealedBlock::<Block>::decode(&mut block_rlp).unwrap();
+        for (addr, genesis_acc) in &DEVELOPER_PREVIEW.genesis.alloc {
+            if let Some(code) = &genesis_acc.code {
+                // add acc
+                provider
+                    .tx_ref()
+                    .put::<tables::PlainAccountState>(addr.clone(), Account::from(genesis_acc))
+                    .unwrap();
+                // set code
+                let bytecode = reth_revm::bytecode::Bytecode::new_raw(code.clone());
+                let code_hash = bytecode.hash_slow();
+                provider.tx_ref().put::<tables::Bytecodes>(code_hash, Bytecode(bytecode)).unwrap();
+            }
+        }
         provider.insert_historical_block(genesis.try_recover().unwrap()).unwrap();
         provider.insert_historical_block(block.clone().try_recover().unwrap()).unwrap();
         provider
@@ -1117,16 +1204,26 @@ mod tests {
         // variables
         let caller_address = address!("0xa94f5374fce5edbc8e2a8697c15331677e6ebf0b");
         let destroyed_address = address!("0x095e7baea6a6c7c4c2dfeb977efac326af552d87");
-        let beneficiary_address = address!("0x2adc25665018aa1fe0e6bc666dac8fc2697ff9ba");
 
-        let code = hex!("73095e7baea6a6c7c4c2dfeb977efac326af552d8731ff00");
+        // let code = hex!("73095e7baea6a6c7c4c2dfeb977efac326af552d8731ff00");
+        let code = reth_revm::bytecode::Bytecode::new_raw(
+            hex!(
+                "ef44" // OWNABLE_ACCOUNT_MAGIC_BYTES
+                "00"   // version
+                "0000000000000000000000000000000000520001" // EVM RUNTIME
+                "5d0fe6ad7baa6fc047de4ed81f7177b15a0dcee1100ee5fcdb28ec7526450c68" // keccak256(init_code)
+                "73095e7baea6a6c7c4c2dfeb977efac326af552d8731ff00" // init_code
+            )
+            .into(),
+        );
         let balance = U256::from(0x0de0b6b3a7640000u64);
-        let code_hash = keccak256(code);
+        let code_hash = code.hash_slow();
+
+        println!("code_hash: {:?}", code_hash);
 
         // pre state
         let caller_info = Account { nonce: 0, balance, bytecode_hash: None };
-        let destroyed_info =
-            Account { nonce: 0, balance: U256::ZERO, bytecode_hash: Some(code_hash) };
+        let destroyed_info = Account { nonce: 0, balance, bytecode_hash: Some(code_hash) };
 
         // set account
         let provider = test_db.factory.provider_rw().unwrap();
@@ -1137,7 +1234,7 @@ mod tests {
             .unwrap();
         provider
             .tx_ref()
-            .put::<tables::Bytecodes>(code_hash, Bytecode::new_raw(code.to_vec().into()))
+            .put::<tables::Bytecodes>(code_hash, Bytecode::new_raw(code.bytes()))
             .unwrap();
         // set storage to check when account gets destroyed.
         provider
@@ -1158,32 +1255,77 @@ mod tests {
         provider.commit().unwrap();
 
         // execute
+        // execute
         let provider = test_db.factory.database_provider_rw().unwrap();
-        let mut execution_stage = stage();
+        let mut execution_stage = stage_fluent_devnet();
         let _ = execution_stage.execute(&provider, input).unwrap();
         provider.commit().unwrap();
 
-        // assert unwind stage
+        // assert post-execution state
         let provider = test_db.factory.database_provider_rw().unwrap();
-        assert!(matches!(provider.basic_account(&destroyed_address), Ok(None)));
 
-        assert!(matches!(
-            provider.tx_ref().get::<tables::PlainStorageState>(destroyed_address),
-            Ok(None)
-        ));
+        // After EIP-6780 (Cancun): selfdestruct only fully destroys accounts created in the same transaction
+        // For pre-existing accounts, it only transfers balance but keeps account, code, and storage intact
+        // Reference: https://eips.ethereum.org/EIPS/eip-6780
+        // Implementation: https://github.com/fluentlabs-xyz/revm-rwasm/blob/v82-patched/crates/context/src/journal/inner.rs#L548
+        let destroyed_account = provider.basic_account(&destroyed_address).unwrap().unwrap();
+        assert_eq!(destroyed_account.balance, U256::ZERO, "Balance should be transferred out");
+        assert!(destroyed_account.bytecode_hash.is_some(), "Code hash should remain after Cancun");
+
+        // Post-Cancun: storage is NOT cleared for pre-existing accounts
+        // Only the account's balance is transferred to the beneficiary
+        let storage_slot_0 =
+            provider.tx_ref().get::<tables::PlainStorageState>(destroyed_address).unwrap();
+        assert!(storage_slot_0.is_some(), "Storage should persist after Cancun selfdestruct");
+
+        // Check beneficiary received the balance
+        let beneficiary_account = provider.basic_account(&beneficiary_address).unwrap();
+        assert!(beneficiary_account.is_some());
+        assert_eq!(
+            beneficiary_account.unwrap().balance,
+            U256::from(54075), // caller's balance + destroyed account's balance
+            "Beneficiary should receive gas fee"
+        );
+
         // drops tx so that it returns write privilege to test_tx
         drop(provider);
+
         let plain_accounts = test_db.table::<tables::PlainAccountState>().unwrap();
         let plain_storage = test_db.table::<tables::PlainStorageState>().unwrap();
 
+        // Filter out Fluent precompile accounts and other genesis accounts for comparison
+        // We only care about the accounts involved in the selfdestruct transaction
+        let filtered_accounts: Vec<_> = plain_accounts
+            .into_iter()
+            .filter(|(addr, _)| {
+                *addr == destroyed_address
+                    || *addr == beneficiary_address
+                    || *addr == caller_address
+            })
+            .collect();
+
+        // Post-Cancun: storage is NOT cleared for pre-existing accounts
+        // Filter storage to only include the destroyed account's storage
+        let filtered_storage: Vec<_> =
+            plain_storage.into_iter().filter(|(addr, _)| *addr == destroyed_address).collect();
+
+        // Post-Cancun: destroyed account remains in the state with zero balance
         assert_eq!(
-            plain_accounts,
+            filtered_accounts,
             vec![
+                (
+                    destroyed_address,
+                    Account {
+                        nonce: 0,
+                        balance: U256::ZERO, // Balance transferred but account persists
+                        bytecode_hash: Some(code_hash)  // Code remains
+                    }
+                ),
                 (
                     beneficiary_address,
                     Account {
                         nonce: 0,
-                        balance: U256::from(0x1bc16d674eca30a0u64),
+                        balance: U256::from(54075), // Received gas fee from miner rewards
                         bytecode_hash: None
                     }
                 ),
@@ -1191,19 +1333,48 @@ mod tests {
                     caller_address,
                     Account {
                         nonce: 1,
-                        balance: U256::from(0xde0b6b3a761cf60u64),
+                        balance: U256::from(999999999999567400u64), // Original balance minus gas used
                         bytecode_hash: None
                     }
                 )
             ]
         );
-        assert!(plain_storage.is_empty());
+
+        // Post-Cancun: storage is NOT cleared for pre-existing accounts
+        assert_eq!(
+            filtered_storage,
+            vec![
+                (destroyed_address, StorageEntry { key: B256::ZERO, value: U256::ZERO }),
+                (
+                    destroyed_address,
+                    StorageEntry { key: B256::with_last_byte(1), value: U256::from(1u64) }
+                )
+            ],
+            "Storage should remain unchanged after Cancun selfdestruct"
+        );
 
         let account_changesets = test_db.table::<tables::AccountChangeSets>().unwrap();
         let storage_changesets = test_db.table::<tables::StorageChangeSets>().unwrap();
 
+        // Filter changesets to only include accounts we care about
+        // Precompile accounts may also have changesets if they were accessed
+        let filtered_account_changesets: Vec<_> = account_changesets
+            .into_iter()
+            .filter(|(_, account_before)| {
+                account_before.address == destroyed_address
+                    || account_before.address == beneficiary_address
+                    || account_before.address == caller_address
+            })
+            .collect();
+
+        let filtered_storage_changesets: Vec<_> = storage_changesets
+            .into_iter()
+            .filter(|(key, _)| key.address() == destroyed_address)
+            .collect();
+
+        // Changesets should record the state before the transaction
         assert_eq!(
-            account_changesets,
+            filtered_account_changesets,
             vec![
                 (
                     block.number,
@@ -1217,18 +1388,10 @@ mod tests {
             ]
         );
 
-        assert_eq!(
-            storage_changesets,
-            vec![
-                (
-                    (block.number, destroyed_address).into(),
-                    StorageEntry { key: B256::ZERO, value: U256::ZERO }
-                ),
-                (
-                    (block.number, destroyed_address).into(),
-                    StorageEntry { key: B256::with_last_byte(1), value: U256::from(1u64) }
-                )
-            ]
+        // Storage changesets remain empty as storage is not modified by selfdestruct post-Cancun
+        assert!(
+            filtered_storage_changesets.is_empty(),
+            "No storage changes should occur for selfdestruct after Cancun"
         );
     }
 }

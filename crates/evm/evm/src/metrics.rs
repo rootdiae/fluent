@@ -159,6 +159,8 @@ impl ExecutorMetrics {
 mod tests {
     use super::*;
     use alloy_eips::eip7685::Requests;
+    use alloy_evm::fluentbase_revm::DefaultRwasm;
+    use alloy_evm::fluentbase_revm::{RwasmBuilder, RwasmPrecompiles};
     use alloy_evm::{block::CommitChanges, EthEvm};
     use alloy_primitives::{B256, U256};
     use metrics_util::debugging::{DebugValue, DebuggingRecorder, Snapshotter};
@@ -170,7 +172,7 @@ mod tests {
         database_interface::EmptyDB,
         inspector::NoOpInspector,
         state::{Account, AccountInfo, AccountStatus, EvmStorage, EvmStorageSlot},
-        Context, MainBuilder, MainContext,
+        Context, MainBuilder,
     };
     use std::sync::mpsc;
 
@@ -178,20 +180,16 @@ mod tests {
     struct MockExecutor {
         state: EvmState,
         hook: Option<Box<dyn OnStateHook>>,
-        evm: EthEvm<State<EmptyDB>, NoOpInspector>,
+        evm: EthEvm<State<EmptyDB>, NoOpInspector, RwasmPrecompiles>,
     }
 
     impl MockExecutor {
         fn new(state: EvmState) -> Self {
-            let db = State::builder()
-                .with_database(EmptyDB::default())
-                .with_bundle_update()
-                .without_state_clear()
-                .build();
-            let evm = EthEvm::new(
-                Context::mainnet().with_db(db).build_mainnet_with_inspector(NoOpInspector {}),
-                false,
-            );
+            let db = State::builder().with_database(EmptyDB::default()).build();
+            let inner_revm =
+                Context::rwasm().with_db(db).build_rwasm_with_inspector(NoOpInspector {});
+            let evm = EthEvm::new(inner_revm, false);
+
             Self { state, hook: None, evm }
         }
     }
@@ -199,7 +197,7 @@ mod tests {
     impl BlockExecutor for MockExecutor {
         type Transaction = TransactionSigned;
         type Receipt = Receipt;
-        type Evm = EthEvm<State<EmptyDB>, NoOpInspector>;
+        type Evm = EthEvm<State<EmptyDB>, NoOpInspector, RwasmPrecompiles>;
 
         fn apply_pre_execution_changes(&mut self) -> Result<(), BlockExecutionError> {
             Ok(())
@@ -301,9 +299,9 @@ mod tests {
 
         for metric in snapshot {
             let metric_name = metric.0.key().name();
-            if metric_name == "sync.execution.accounts_loaded_histogram" ||
-                metric_name == "sync.execution.storage_slots_loaded_histogram" ||
-                metric_name == "sync.execution.bytecodes_loaded_histogram"
+            if metric_name == "sync.execution.accounts_loaded_histogram"
+                || metric_name == "sync.execution.storage_slots_loaded_histogram"
+                || metric_name == "sync.execution.bytecodes_loaded_histogram"
             {
                 if let DebugValue::Histogram(vs) = metric.3 {
                     assert!(

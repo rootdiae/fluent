@@ -4,13 +4,10 @@ name: kurtosis-op
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 */6 * * *"
-
+    # Disabled workflow - kept for upstream compatibility
   push:
-    tags:
-      - '*'
-
+    branches:
+      - "never-match-this-branch-name"
 env:
   CARGO_TERM_COLOR: always
 

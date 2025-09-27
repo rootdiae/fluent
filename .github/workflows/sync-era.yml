@@ -4,9 +4,10 @@ name: sync-era test
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 */6 * * *"
-
+    # Disabled workflow - kept for upstream compatibility
+  push:
+    branches:
+      - "never-match-this-branch-name"
 env:
   CARGO_TERM_COLOR: always
 
@@ -64,4 +65,4 @@ jobs:
           ${{ matrix.chain.bin }} stage unwind num-blocks 100 --chain ${{ matrix.chain.chain }}
       - name: Run stage unwind to block hash
         run: |
-          ${{ matrix.chain.bin }} stage unwind to-block ${{ matrix.chain.unwind-target }} --chain ${{ matrix.chain.chain }} 
+          ${{ matrix.chain.bin }} stage unwind to-block ${{ matrix.chain.unwind-target }} --chain ${{ matrix.chain.chain }}

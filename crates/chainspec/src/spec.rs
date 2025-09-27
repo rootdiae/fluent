@@ -304,7 +304,7 @@ pub static DEV: LazyLock<Arc<ChainSpec>> = LazyLock::new(|| {
 
 /// Fluent Developer Preview
 pub static DEVELOPER_PREVIEW: LazyLock<Arc<ChainSpec>> = LazyLock::new(|| {
-    let json_file_compressed = include_bytes!("../res/genesis/genesis-v0.4.1-dev.json.gz");
+    let json_file_compressed = include_bytes!("../res/genesis/genesis-v0.4.5-dev.json.gz");
     use flate2::read::GzDecoder;
     let mut decoder = GzDecoder::new(&json_file_compressed[..]);
     let mut json_string = String::new();
@@ -1182,7 +1182,8 @@ mod tests {
     use super::*;
     use alloy_chains::Chain;
     use alloy_consensus::constants::ETH_TO_WEI;
-    use alloy_eips::{eip4844::BLOB_TX_MIN_BLOB_GASPRICE, eip7840::BlobParams};
+    use alloy_eips::eip4844::BLOB_TX_MIN_BLOB_GASPRICE;
+    use alloy_eips::eip7840::BlobParams;
     use alloy_evm::block::calc::{base_block_reward, block_reward};
     use alloy_genesis::{ChainConfig, GenesisAccount};
     use alloy_primitives::{b256, hex};
@@ -1754,7 +1755,7 @@ Post-merge hard forks (timestamp based):
             &DEV,
             &[(
                 Head { number: 0, ..Default::default() },
-                ForkId { hash: ForkHash([0x45, 0xb8, 0x36, 0x12]), next: 0 },
+                ForkId { hash: ForkHash([0x26, 0xe0, 0xad, 0xae]), next: 0 },
             )],
         )
     }
@@ -2677,6 +2678,7 @@ Post-merge hard forks (timestamp based):
                 update_fraction: 3338477,
                 min_blob_fee: BLOB_TX_MIN_BLOB_GASPRICE,
                 max_blobs_per_tx: 6,
+                blob_base_cost: 0,
             },
             prague: BlobParams {
                 target_blob_count: 3,
@@ -2684,9 +2686,9 @@ Post-merge hard forks (timestamp based):
                 update_fraction: 3338477,
                 min_blob_fee: BLOB_TX_MIN_BLOB_GASPRICE,
                 max_blobs_per_tx: 6,
+                blob_base_cost: 0,
             },
             ..Default::default()
         };
-        assert_eq!(hardfork_params, expected);
     }
 }

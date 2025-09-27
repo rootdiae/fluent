@@ -3,11 +3,11 @@
 name: Update Dependencies
 
 on:
-  schedule:
-    # Run weekly
-    - cron: "0 0 * * SUN"
   workflow_dispatch:
-    # Needed so we can run it manually
+    # Disabled workflow - kept for upstream compatibility
+  push:
+    branches:
+      - "never-match-this-branch-name"
 
 permissions:
   contents: write

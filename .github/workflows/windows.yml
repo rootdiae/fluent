@@ -3,12 +3,11 @@
 name: windows
 
 on:
+  workflow_dispatch:
+    # Disabled workflow - kept for upstream compatibility
   push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-  merge_group:
-
+    branches:
+      - "never-match-this-branch-name"
 jobs:
   check-reth:
     runs-on: ubuntu-24.04

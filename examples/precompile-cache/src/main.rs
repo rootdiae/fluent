@@ -22,7 +22,6 @@ use reth_ethereum::{
             interpreter::interpreter::EthInterpreter,
             precompile::PrecompileResult,
             primitives::hardfork::SpecId,
-            MainBuilder, MainContext,
         },
     },
     node::{
@@ -39,6 +38,7 @@ use reth_ethereum::{
 use reth_tracing::{RethTracer, Tracer};
 use schnellru::{ByLength, LruMap};
 use std::sync::Arc;
+use alloy_evm::fluentbase_revm::{DefaultRwasm, RwasmBuilder};
 
 /// Type alias for the LRU cache used within the [`PrecompileCache`].
 type PrecompileLRUCache = LruMap<(Bytes, u64), PrecompileResult>;
@@ -74,11 +74,11 @@ impl EvmFactory for MyEvmFactory {
     fn create_evm<DB: Database>(&self, db: DB, input: EvmEnv) -> Self::Evm<DB, NoOpInspector> {
         let new_cache = self.precompile_cache.clone();
 
-        let evm = Context::mainnet()
+        let evm = Context::rwasm()
             .with_db(db)
             .with_cfg(input.cfg_env)
             .with_block(input.block_env)
-            .build_mainnet_with_inspector(NoOpInspector {})
+            .build_rwasm_with_inspector(NoOpInspector {})
             .with_precompiles(PrecompilesMap::from_static(EthPrecompiles::default().precompiles));
 
         let mut evm = EthEvm::new(evm, false);
