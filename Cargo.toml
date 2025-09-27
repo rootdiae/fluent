@@ -468,8 +468,8 @@ op-revm = { version = "8.0.3", default-features = false }
 revm-inspectors = "0.27.1"
 
 # fluentbase
-fluentbase-genesis = { git = "https://github.com/fluentlabs-xyz/fluentbase", tag = "v0.4.7-dev", default-features = false }
-fluentbase-types = { git = "https://github.com/fluentlabs-xyz/fluentbase", tag = "v0.4.7-dev", default-features = false }
+fluentbase-genesis = { git = "https://github.com/fluentlabs-xyz/fluentbase", tag = "v0.4.8-dev", default-features = false }
+fluentbase-types = { git = "https://github.com/fluentlabs-xyz/fluentbase", tag = "v0.4.8-dev", default-features = false }
 #fluentbase-genesis = { path = "../fluentbase/crates/genesis", default-features = false }
 #fluentbase-types = { path = "../fluentbase/crates/types", default-features = false }
 

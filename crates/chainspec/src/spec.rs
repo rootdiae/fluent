@@ -205,7 +205,7 @@ pub static HOODI: LazyLock<Arc<ChainSpec>> = LazyLock::new(|| {
 /// test test test test test test test junk".
 #[cfg(not(feature = "generate-genesis"))]
 pub static DEV: LazyLock<Arc<ChainSpec>> = LazyLock::new(|| {
-    let json_file_compressed = include_bytes!("../res/genesis/genesis-v0.4.2-dev.json.gz");
+    let json_file_compressed = include_bytes!("../res/genesis/genesis-v0.4.8-dev.json.gz");
     use flate2::read::GzDecoder;
     let mut decoder = GzDecoder::new(&json_file_compressed[..]);
     let mut json_string = String::new();

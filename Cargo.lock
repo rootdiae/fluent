@@ -272,7 +272,7 @@ dependencies = [
 [[package]]
 name = "alloy-evm"
 version = "0.15.0"
-source = "git+https://github.com/fluentlabs-xyz/alloy-rwasm.git?branch=devel#c31192d240177094536780a74a5b36b765d1488d"
+source = "git+https://github.com/fluentlabs-xyz/alloy-rwasm.git?branch=devel#21b369c1cb1f24bb4e3206adcf4cfdfcd20353aa"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -4303,8 +4303,8 @@ dependencies = [
 
 [[package]]
 name = "fluentbase-codec"
-version = "0.4.7-dev"
-source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.7-dev#733dd24a3f40d44bc3f36d157d8485c1d03cff5c"
+version = "0.4.8-dev"
+source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.8-dev#ac81fc5463c9447b0e69a1ef09046d7e5d90be3d"
 dependencies = [
  "alloy-primitives",
  "byteorder",
@@ -4316,8 +4316,8 @@ dependencies = [
 
 [[package]]
 name = "fluentbase-codec-derive"
-version = "0.4.7-dev"
-source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.7-dev#733dd24a3f40d44bc3f36d157d8485c1d03cff5c"
+version = "0.4.8-dev"
+source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.8-dev#ac81fc5463c9447b0e69a1ef09046d7e5d90be3d"
 dependencies = [
  "convert_case 0.6.0",
  "crypto-hashes",
@@ -4329,8 +4329,8 @@ dependencies = [
 
 [[package]]
 name = "fluentbase-contracts"
-version = "0.4.7-dev"
-source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.7-dev#733dd24a3f40d44bc3f36d157d8485c1d03cff5c"
+version = "0.4.8-dev"
+source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.8-dev#ac81fc5463c9447b0e69a1ef09046d7e5d90be3d"
 dependencies = [
  "alloy-genesis",
  "cargo_metadata 0.19.2",
@@ -4346,8 +4346,8 @@ dependencies = [
 
 [[package]]
 name = "fluentbase-evm"
-version = "0.4.7-dev"
-source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.7-dev#733dd24a3f40d44bc3f36d157d8485c1d03cff5c"
+version = "0.4.8-dev"
+source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.8-dev#ac81fc5463c9447b0e69a1ef09046d7e5d90be3d"
 dependencies = [
  "bincode 2.0.1",
  "bitvec",
@@ -4360,8 +4360,8 @@ dependencies = [
 
 [[package]]
 name = "fluentbase-genesis"
-version = "0.4.7-dev"
-source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.7-dev#733dd24a3f40d44bc3f36d157d8485c1d03cff5c"
+version = "0.4.8-dev"
+source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.8-dev#ac81fc5463c9447b0e69a1ef09046d7e5d90be3d"
 dependencies = [
  "alloy-genesis",
  "fluentbase-contracts",
@@ -4373,8 +4373,8 @@ dependencies = [
 
 [[package]]
 name = "fluentbase-revm"
-version = "0.4.7-dev"
-source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.7-dev#733dd24a3f40d44bc3f36d157d8485c1d03cff5c"
+version = "0.4.8-dev"
+source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.8-dev#ac81fc5463c9447b0e69a1ef09046d7e5d90be3d"
 dependencies = [
  "fluentbase-evm",
  "fluentbase-runtime",
@@ -4388,8 +4388,8 @@ dependencies = [
 
 [[package]]
 name = "fluentbase-runtime"
-version = "0.4.7-dev"
-source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.7-dev#733dd24a3f40d44bc3f36d157d8485c1d03cff5c"
+version = "0.4.8-dev"
+source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.8-dev#ac81fc5463c9447b0e69a1ef09046d7e5d90be3d"
 dependencies = [
  "anyhow",
  "ark-bn254",
@@ -4421,8 +4421,8 @@ dependencies = [
 
 [[package]]
 name = "fluentbase-sdk"
-version = "0.4.7-dev"
-source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.7-dev#733dd24a3f40d44bc3f36d157d8485c1d03cff5c"
+version = "0.4.8-dev"
+source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.8-dev#ac81fc5463c9447b0e69a1ef09046d7e5d90be3d"
 dependencies = [
  "dlmalloc",
  "fluentbase-codec",
@@ -4434,8 +4434,8 @@ dependencies = [
 
 [[package]]
 name = "fluentbase-sdk-derive"
-version = "0.4.7-dev"
-source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.7-dev#733dd24a3f40d44bc3f36d157d8485c1d03cff5c"
+version = "0.4.8-dev"
+source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.8-dev#ac81fc5463c9447b0e69a1ef09046d7e5d90be3d"
 dependencies = [
  "alloy-sol-macro-input",
  "crypto-hashes",
@@ -4448,8 +4448,8 @@ dependencies = [
 
 [[package]]
 name = "fluentbase-sdk-derive-core"
-version = "0.4.7-dev"
-source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.7-dev#733dd24a3f40d44bc3f36d157d8485c1d03cff5c"
+version = "0.4.8-dev"
+source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.8-dev#ac81fc5463c9447b0e69a1ef09046d7e5d90be3d"
 dependencies = [
  "alloy-sol-macro-input",
  "anyhow",
@@ -4471,8 +4471,8 @@ dependencies = [
 
 [[package]]
 name = "fluentbase-svm"
-version = "0.4.7-dev"
-source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.7-dev#733dd24a3f40d44bc3f36d157d8485c1d03cff5c"
+version = "0.4.8-dev"
+source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.8-dev#ac81fc5463c9447b0e69a1ef09046d7e5d90be3d"
 dependencies = [
  "arrayref",
  "bincode 2.0.1",
@@ -4527,8 +4527,8 @@ dependencies = [
 
 [[package]]
 name = "fluentbase-svm-common"
-version = "0.4.7-dev"
-source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.7-dev#733dd24a3f40d44bc3f36d157d8485c1d03cff5c"
+version = "0.4.8-dev"
+source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.8-dev#ac81fc5463c9447b0e69a1ef09046d7e5d90be3d"
 dependencies = [
  "fluentbase-types",
  "serde",
@@ -4537,8 +4537,8 @@ dependencies = [
 
 [[package]]
 name = "fluentbase-types"
-version = "0.4.7-dev"
-source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.7-dev#733dd24a3f40d44bc3f36d157d8485c1d03cff5c"
+version = "0.4.8-dev"
+source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.8-dev#ac81fc5463c9447b0e69a1ef09046d7e5d90be3d"
 dependencies = [
  "alloy-primitives",
  "alloy-rlp",
@@ -4555,8 +4555,8 @@ dependencies = [
 
 [[package]]
 name = "fluentbase-universal-token"
-version = "0.4.7-dev"
-source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.7-dev#733dd24a3f40d44bc3f36d157d8485c1d03cff5c"
+version = "0.4.8-dev"
+source = "git+https://github.com/fluentlabs-xyz/fluentbase?tag=v0.4.8-dev#ac81fc5463c9447b0e69a1ef09046d7e5d90be3d"
 dependencies = [
  "bincode 2.0.1",
  "fluentbase-sdk",
@@ -12966,9 +12966,9 @@ checksum = "cd0b0ec5f1c1ca621c432a25813d8d60c88abe6d3e08a3eb9cf37d97a0fe3d73"
 
 [[package]]
 name = "serde"
-version = "1.0.227"
+version = "1.0.228"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "80ece43fc6fbed4eb5392ab50c07334d3e577cbf40997ee896fe7af40bba4245"
+checksum = "9a8e94ea7f378bd32cbbd37198a4a91436180c5bb472411e48b5ec2e2124ae9e"
 dependencies = [
  "serde_core",
  "serde_derive",
@@ -12995,18 +12995,18 @@ dependencies = [
 
 [[package]]
 name = "serde_core"
-version = "1.0.227"
+version = "1.0.228"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7a576275b607a2c86ea29e410193df32bc680303c82f31e275bbfcafe8b33be5"
+checksum = "41d385c7d4ca58e59fc732af25c3983b67ac852c1a25000afe1175de458b67ad"
 dependencies = [
  "serde_derive",
 ]
 
 [[package]]
 name = "serde_derive"
-version = "1.0.227"
+version = "1.0.228"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "51e694923b8824cf0e9b382adf0f60d4e05f348f357b38833a3fa5ed7c2ede04"
+checksum = "d540f220d3187173da220f885ab66608367b6574e925011a9353e4badda91d79"
 dependencies = [
  "proc-macro2",
  "quote",
