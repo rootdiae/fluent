@@ -471,9 +471,11 @@ revm-inspectors = "0.27.1"
 fluentbase-genesis = { git = "https://github.com/fluentlabs-xyz/fluentbase", tag = "v0.4.9-dev", default-features = false }
 fluentbase-types = { git = "https://github.com/fluentlabs-xyz/fluentbase", tag = "v0.4.9-dev", default-features = false }
 fluentbase-runtime = { git = "https://github.com/fluentlabs-xyz/fluentbase", tag = "v0.4.9-dev", default-features = false, features = ["wasmtime"] }
+fluentbase-evm = { git = "https://github.com/fluentlabs-xyz/fluentbase", tag = "v0.4.9-dev", default-features = false }
 #fluentbase-genesis = { path = "../fluentbase/crates/genesis", default-features = false }
 #fluentbase-types = { path = "../fluentbase/crates/types", default-features = false }
-#fluentbase-runtime = { path = "../fluentbase/crates/runtime", default-features = false }
+#fluentbase-runtime = { path = "../fluentbase/crates/runtime", default-features = false, features = ["wasmtime"] }
+#fluentbase-evm = { path = "../fluentbase/crates/evm", default-features = false }
 
 # eth
 alloy-chains = { version = "0.2.5", default-features = false }

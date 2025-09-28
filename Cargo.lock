@@ -11510,6 +11510,7 @@ dependencies = [
  "async-trait",
  "auto_impl",
  "dyn-clone",
+ "fluentbase-evm",
  "fluentbase-types",
  "futures",
  "jsonrpsee",

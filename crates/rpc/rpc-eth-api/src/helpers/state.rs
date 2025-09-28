@@ -7,6 +7,7 @@ use alloy_eips::BlockId;
 use alloy_primitives::{Address, Bytes, B256, U256};
 use alloy_rpc_types_eth::{Account, AccountInfo, EIP1186AccountProofResponse};
 use alloy_serde::JsonStorageKey;
+use fluentbase_evm::EthereumMetadata;
 use fluentbase_types::PRECOMPILE_EVM_RUNTIME;
 use futures::Future;
 use reth_errors::RethError;
@@ -358,9 +359,6 @@ pub trait LoadState: EthApiTypes + RpcNodeCoreExt {
     where
         Self: SpawnBlocking,
     {
-        const OFFSET: usize = 2 + 1 + 20; // account-type (2) + version (1) + address (20)
-        const METADATA_OFFSET: usize = 32;
-
         self.spawn_blocking_io(move |this| {
             let bytecode = this
                 .state_at_block_id_or_latest(block_id)?
@@ -373,7 +371,11 @@ pub trait LoadState: EthApiTypes + RpcNodeCoreExt {
                 reth_revm::bytecode::Bytecode::OwnableAccount(acc)
                     if acc.owner_address == PRECOMPILE_EVM_RUNTIME =>
                 {
-                    Ok(acc.raw.slice(OFFSET + METADATA_OFFSET..))
+                    let evm_bytecode = EthereumMetadata::read_from_bytes(&acc.metadata)
+                        .as_ref()
+                        .map(EthereumMetadata::code_copy)
+                        .unwrap_or_default();
+                    Ok(evm_bytecode)
                 }
                 // Everything else – return as-is
                 _ => Ok(bytecode.original_bytes()),
