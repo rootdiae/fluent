@@ -1,5 +1,5 @@
 [workspace.package]
-version = "0.4.7-dev"
+version = "0.4.9-dev"
 edition = "2021"
 rust-version = "1.88"
 license = "MIT OR Apache-2.0"
@@ -468,10 +468,12 @@ op-revm = { version = "8.0.3", default-features = false }
 revm-inspectors = "0.27.1"
 
 # fluentbase
-fluentbase-genesis = { git = "https://github.com/fluentlabs-xyz/fluentbase", tag = "v0.4.8-dev", default-features = false }
-fluentbase-types = { git = "https://github.com/fluentlabs-xyz/fluentbase", tag = "v0.4.8-dev", default-features = false }
+fluentbase-genesis = { git = "https://github.com/fluentlabs-xyz/fluentbase", tag = "v0.4.9-dev", default-features = false }
+fluentbase-types = { git = "https://github.com/fluentlabs-xyz/fluentbase", tag = "v0.4.9-dev", default-features = false }
+fluentbase-runtime = { git = "https://github.com/fluentlabs-xyz/fluentbase", tag = "v0.4.9-dev", default-features = false, features = ["wasmtime"] }
 #fluentbase-genesis = { path = "../fluentbase/crates/genesis", default-features = false }
 #fluentbase-types = { path = "../fluentbase/crates/types", default-features = false }
+#fluentbase-runtime = { path = "../fluentbase/crates/runtime", default-features = false }
 
 # eth
 alloy-chains = { version = "0.2.5", default-features = false }
