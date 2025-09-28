@@ -661,7 +661,7 @@ mod tests {
     use alloy_primitives::{address, hex_literal::hex, Address, Sealable, B256, U256};
     use alloy_rlp::Decodable;
     use assert_matches::assert_matches;
-    use reth_chainspec::{ChainSpecBuilder, DEVELOPER_PREVIEW};
+    use reth_chainspec::{ChainSpecBuilder, FLUENT_DEVNET};
     use reth_db::test_utils::TempDatabase;
     use reth_db::DatabaseEnv;
     use reth_db_api::{
@@ -706,7 +706,7 @@ mod tests {
         )
     }
     fn stage_fluent_devnet() -> ExecutionStage<EthEvmConfig> {
-        let chain_spec = DEVELOPER_PREVIEW.clone();
+        let chain_spec = FLUENT_DEVNET.clone();
         let evm_config = EthEvmConfig::new(chain_spec.clone());
         let consensus = Arc::new(EthBeaconConsensus::new(chain_spec));
 
@@ -867,7 +867,7 @@ mod tests {
     fn insert_fluent_precompiles(
         provider: &DatabaseProviderRW<Arc<TempDatabase<DatabaseEnv>>, MockNodeTypesWithDB>,
     ) -> Result<(), DatabaseError> {
-        for (addr, genesis_acc) in &DEVELOPER_PREVIEW.genesis.alloc {
+        for (addr, genesis_acc) in &FLUENT_DEVNET.genesis.alloc {
             if let Some(code) = &genesis_acc.code {
                 // add acc
                 provider
@@ -884,7 +884,7 @@ mod tests {
 
     #[tokio::test]
     async fn sanity_execution_of_block() {
-        let chain_spec = DEVELOPER_PREVIEW.clone();
+        let chain_spec = FLUENT_DEVNET.clone();
         let factory = create_test_provider_factory_with_chain_spec(chain_spec.clone());
         let provider = factory.provider_rw().unwrap();
         let input = ExecInput { target: Some(1), checkpoint: None };
@@ -1171,7 +1171,7 @@ mod tests {
         let genesis = SealedBlock::<Block>::decode(&mut genesis_rlp).unwrap();
         let mut block_rlp = hex!("f902f7f90270a0d57ae1b2d53ea96754ffe9fa03852407ab63290c2897a2d10b08746378441895a01dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347942adc25665018aa1fe0e6bc666dac8fc2697ff9baa052e73ad44020ace03731486859266ac410399a4424bd32324cfebaa241ca73f2a0c949cca4fc3037a0575ff684da51bd02818a33880fb1b79f95033c107b36fb96a034c3d3d3f68d47c181d27fb9a1f15bac848e5c0fa8a76184303f5dea6f1d0bd0b901000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080018402625a0082d33b8203e895726574682f76302e342e352d6465762f6c696e7578a09ac89361a6cfe1d73bb66c4a49b3a8aa746d191b5b8810efe02cfb513dc07db988000000000000000007a056e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b4218080a0d17a15194087fe12b165ddccfaabd689ba0424a7eabc14ba364a158444cbe115a0e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855f880b87e02f87b82520180010f82fb9c94095e7baea6a6c7c4c2dfeb977efac326af552d87809873095e7baea6a6c7c4c2dfeb977efac326af552d8731ff00c0809f8ed70159911e655d0f745a32c1f9e3782c952b64bb83d14846f23ed35004a6a017f96b3e505011f2e6bbafd00bfba0328d7bc8520154df6e23f496d16226ce55c0c0").as_slice();
         let block = SealedBlock::<Block>::decode(&mut block_rlp).unwrap();
-        for (addr, genesis_acc) in &DEVELOPER_PREVIEW.genesis.alloc {
+        for (addr, genesis_acc) in &FLUENT_DEVNET.genesis.alloc {
             if let Some(code) = &genesis_acc.code {
                 // add acc
                 provider

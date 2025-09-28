@@ -1,5 +1,5 @@
 use reth_chainspec::{
-    ChainSpec, DEV, DEVELOPER_PREVIEW, FLUENT_TESTNET, HOLESKY, HOODI, MAINNET, SEPOLIA,
+    ChainSpec, DEV, FLUENT_DEVNET, FLUENT_TESTNET, HOLESKY, HOODI, MAINNET, SEPOLIA,
 };
 use reth_cli::chainspec::{parse_genesis, ChainSpecParser};
 use std::sync::Arc;
@@ -19,7 +19,7 @@ pub fn chain_value_parser(s: &str) -> eyre::Result<Arc<ChainSpec>, eyre::Error> 
         "holesky" => HOLESKY.clone(),
         "hoodi" => HOODI.clone(),
         "dev" => DEV.clone(),
-        "fluent-devnet" => DEVELOPER_PREVIEW.clone(),
+        "fluent-devnet" => FLUENT_DEVNET.clone(),
         "fluent-testnet" => FLUENT_TESTNET.clone(),
         _ => Arc::new(parse_genesis(s)?.into()),
     })

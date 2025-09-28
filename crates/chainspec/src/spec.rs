@@ -303,7 +303,7 @@ pub static DEV: LazyLock<Arc<ChainSpec>> = LazyLock::new(|| {
 });
 
 /// Fluent Developer Preview
-pub static DEVELOPER_PREVIEW: LazyLock<Arc<ChainSpec>> = LazyLock::new(|| {
+pub static FLUENT_DEVNET: LazyLock<Arc<ChainSpec>> = LazyLock::new(|| {
     let json_file_compressed = include_bytes!("../res/genesis/genesis-v0.4.1-dev.json.gz");
     use flate2::read::GzDecoder;
     let mut decoder = GzDecoder::new(&json_file_compressed[..]);
@@ -1755,7 +1755,28 @@ Post-merge hard forks (timestamp based):
             &DEV,
             &[(
                 Head { number: 0, ..Default::default() },
-                ForkId { hash: ForkHash([0x26, 0xe0, 0xad, 0xae]), next: 0 },
+                ForkId { hash: ForkHash([0x70, 0x8c, 0x4f, 0x3e]), next: 0 },
+            )],
+        )
+    }
+
+    #[test]
+    fn fluent_devnet_fork_ids() {
+        test_fork_ids(
+            &FLUENT_DEVNET,
+            &[(
+                Head { number: 0, ..Default::default() },
+                ForkId { hash: ForkHash([0x5c, 0xd4, 0xa3, 0xa4]), next: 0 },
+            )],
+        )
+    }
+    #[test]
+    fn fluent_testnet_fork_ids() {
+        test_fork_ids(
+            &FLUENT_TESTNET,
+            &[(
+                Head { number: 0, ..Default::default() },
+                ForkId { hash: ForkHash([0x58, 0xf7, 0x18, 0xdc]), next: 0 },
             )],
         )
     }
@@ -2690,5 +2711,6 @@ Post-merge hard forks (timestamp based):
             },
             ..Default::default()
         };
+        assert_eq!(hardfork_params, expected);
     }
 }

@@ -31,7 +31,7 @@ pub use info::ChainInfo;
 pub use spec::test_fork_ids;
 pub use spec::{
     make_genesis_header, BaseFeeParams, BaseFeeParamsKind, ChainSpec, ChainSpecBuilder,
-    ChainSpecProvider, DepositContract, ForkBaseFeeParams, DEV, DEVELOPER_PREVIEW, FLUENT_TESTNET,
+    ChainSpecProvider, DepositContract, ForkBaseFeeParams, DEV, FLUENT_DEVNET, FLUENT_TESTNET,
     HOLESKY, HOODI, MAINNET, SEPOLIA,
 };
 
