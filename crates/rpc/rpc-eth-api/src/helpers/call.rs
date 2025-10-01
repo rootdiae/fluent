@@ -12,6 +12,7 @@ use alloy_eips::eip2930::AccessListResult;
 use alloy_evm::{
     call::caller_gas_allowance,
     overrides::{apply_block_overrides, apply_state_overrides, OverrideBlockHashes},
+    IntoTxEnv,
 };
 use alloy_network::TransactionBuilder;
 use alloy_primitives::{Bytes, B256, U256};
@@ -20,6 +21,8 @@ use alloy_rpc_types_eth::{
     state::{EvmOverrides, StateOverride},
     BlockId, Bundle, EthCallResponse, StateContext, TransactionInfo,
 };
+use fluentbase_evm::EthereumMetadata;
+use fluentbase_types::PRECOMPILE_EVM_RUNTIME;
 use futures::Future;
 use reth_errors::{ProviderError, RethError};
 use reth_evm::{
@@ -27,6 +30,7 @@ use reth_evm::{
     TxEnvFor,
 };
 use reth_node_api::BlockBody;
+use reth_primitives_traits::Bytecode;
 use reth_primitives_traits::{Recovered, SignedTransaction};
 use reth_revm::{
     database::StateProviderDatabase,
@@ -40,6 +44,7 @@ use reth_rpc_eth_types::{
     EthApiError, RevertError, RpcInvalidTransactionError, StateCacheDb,
 };
 use reth_storage_api::{BlockIdReader, ProviderTx};
+use revm::context_interface::result::Output;
 use revm::{
     context_interface::{
         result::{ExecutionResult, ResultAndState},
@@ -488,8 +493,8 @@ pub trait Call:
         DB: Database<Error = ProviderError> + fmt::Debug,
     {
         let mut evm = self.evm_config().evm_with_env(db, evm_env);
-        let res = evm.transact(tx_env).map_err(Self::Error::from_evm_err)?;
-
+        let mut res = evm.transact(tx_env.clone()).map_err(Self::Error::from_evm_err)?;
+        self.restore_create_output(&mut res, &tx_env);
         Ok(res)
     }
 
@@ -507,9 +512,43 @@ pub trait Call:
         I: InspectorFor<Self::Evm, DB>,
     {
         let mut evm = self.evm_config().evm_with_env_and_inspector(db, evm_env, inspector);
-        let res = evm.transact(tx_env).map_err(Self::Error::from_evm_err)?;
+        let mut res = evm.transact(tx_env.clone()).map_err(Self::Error::from_evm_err)?;
+        self.restore_create_output(&mut res, &tx_env);
 
         Ok(res)
+    }
+
+    /// Restores runtime bytecode to output for contract creations during simulation calls.
+    /// Needed because we store bytecode in state but return empty bytes by default.
+    fn restore_create_output(
+        &self,
+        res: &mut ResultAndState<HaltReasonFor<Self::Evm>>,
+        tx_env: &TxEnvFor<Self::Evm>,
+    ) {
+        if res.result.is_success() && tx_env.kind().is_create() {
+            let Some(addr) = res.result.created_address() else { return };
+            let Some(account) = res.state.get(&addr) else { return };
+            let Some(code) = account.info.code.as_ref() else { return };
+
+            let runtime_code = match code {
+                reth_revm::bytecode::Bytecode::OwnableAccount(acc)
+                    if acc.owner_address == PRECOMPILE_EVM_RUNTIME =>
+                {
+                    EthereumMetadata::read_from_bytes(&acc.metadata)
+                        .and_then(|m| Some(m.code_copy()))
+                }
+                _ => None,
+            };
+
+            if let Some(bytes) = runtime_code {
+                if let ExecutionResult::Success {
+                    output: Output::Create(ref mut out, ..), ..
+                } = res.result
+                {
+                    *out = bytes;
+                }
+            }
+        }
     }
 
     /// Executes the call request at the given [`BlockId`].
